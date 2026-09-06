@@ -1,6 +1,14 @@
 document.querySelectorAll('#termine .item .cursor-pointer').forEach((item) => {
   item.addEventListener('click', () => {
     const hiddenDiv = item.nextElementSibling;
+    // Close all other open elements
+    const openitems = document.querySelectorAll('#termine .item .content');
+    openitems.forEach((openItem) => {
+      if (openItem != hiddenDiv) {
+        openItem.classList.add('hidden');
+      }
+    });
+    // Open content
     if (hiddenDiv) {
       hiddenDiv.classList.toggle('hidden');
     }
