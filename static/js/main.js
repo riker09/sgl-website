@@ -22,9 +22,11 @@ const dialogCloseBtn = document.querySelector('dialog button');
 // "Show the dialog" button opens the dialog modally
 dialogShowBtn.forEach((btn) => {
   const contentId = btn.getAttribute('content-id');
-  const content = document.querySelector(`#${contentId}`)?.innerHTML;
+  const title = document.querySelector(`#${contentId}`)?.firstElementChild.textContent;
+  const content = document.querySelector(`#${contentId} .content`)?.innerHTML;
   if (content) {
     btn.addEventListener('click', () => {
+      dialog.querySelector('.dialog-title').textContent = title;
       dialog.querySelector('.dialog-content').innerHTML = content;
       dialog.showModal();
     });

@@ -133,11 +133,6 @@
 </section>
 
 <!-- Hidden dialog for dynamic content -->
-<dialog id="dialog" closedby="any">
-  <div class="dialog-content"></div>
-  <div class="dialog-footer">
-    <button commandfor="dialog" command="close">Schließen</button>
-  </div>
-</dialog>
+{{ partial "dialog.html" . }}
 
 {{ end }}
