@@ -44,12 +44,36 @@ h6 {
 
 /* Modal background */
 ::backdrop {
-  background-image: linear-gradient(
-    45deg,
-    #000,
-    var(--color-brand-dark),
-    var(--color-brand-light),
-   #000
+  background: linear-gradient(135deg,
+    rgba(36, 137, 13, 0.25),      /* brand (light) */
+    rgba(26, 102, 10, 0.65),     /* brand-dark */
+    rgba(74, 222, 128, 0.25)      /* brand-light */
   );
-  opacity: 0.75;
+}
+
+/** Table **/
+.table-container {
+  overflow-x: auto;
+  margin: 25px 0;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+}
+table {
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  width: 100%;
+}
+table thead tr {
+  background-color: var(--color-brand); /* Deine Wunschfarbe */
+  color: #ffffff;
+  font-weight: bold;
+}
+table thead tr th {
+  text-align: left;
+}
+table tbody tr {
+    border-bottom: 1px solid #dddddd;
+}
+table td, table th {
+  padding: 0.2rem 0.5rem;
 }
