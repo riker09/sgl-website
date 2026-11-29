@@ -2,6 +2,16 @@
   margin-left: 2rem
 }
 
+.content a {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.content a:hover {
+  color: var(--color-brand-dark);
+}
+
 .content ol {
   list-style: upper-roman;
 }
