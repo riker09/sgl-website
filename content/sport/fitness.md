@@ -15,7 +15,7 @@ subgroups:
     text: "Yoga lässt sich buchstäblich vom 5. bis zum 100. Lebensjahr praktizieren. Anders als bei vielen anderen Sportarten passt sich Yoga Ihrem Körper genauso an wie Ihr Körper dem Yoga – der Weg ist das Ziel! Mit sanft fordernden Übungen des Hatha-Yogas kommen die Bewegungen des Körpers und der Atem in einen harmonischen Fluss, der Geist wird dabei auf die Bewegungen konzentriert ausgerichtet. Gleichgewicht, Kraft, Flexibilität und Entspannung auf ganzheitlicher Ebene werden gefördert."
   - title: "Fitness-Boxen"
     times:
-      - "So 10:15 – 11:00 Uhr (ab 10 Jahren)"
+      - "Di 19:45 – 20:30 Uhr (ab 10 Jahren)"
     trainer: "Sabrina Prüße"
-    text: "Die Gruppe ist seit Mitte November 2024 am Start und wird zunächst als Kurs mit 10 Terminen angeboten."
+    text: "Die Gruppe ist seit Mitte November 2024 am Start."
 ---

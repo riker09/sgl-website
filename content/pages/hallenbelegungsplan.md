@@ -26,6 +26,8 @@ title: 'Hallenbelegungsplan'
 
 18:00 - 19:00 Uhr Bogenschießen (Treffpunkt ggf. am Eingang Schießstand)
 
+19:45 – 20:30 Uhr Fitnessboxen, ab 10 Jahren
+
 ## Mittwoch
 09:30 - 11:30 Uhr DRK Pusteblume
 
@@ -67,6 +69,4 @@ title: 'Hallenbelegungsplan'
 18:30 - 21:30 Uhr Jeden geraden Monat der 2te Samstag Jugendtreffen 10-16 Jahre
 
 ## Sonntag
-10:15 - 11:00 Uhr Fitnessboxen, ab 10 Jahren
-
 16:00 - 16:45 Uhr Judo Eltern/Kind

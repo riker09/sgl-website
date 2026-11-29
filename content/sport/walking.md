@@ -11,5 +11,5 @@ subgroups:
     times:
       - "Mo ab 09:00 Uhr (Außengelände)"
       - "Mi ab 17:30 Uhr (Außengelände)"
-    trainer: "Claudia Kassel (Mo) & Hella Hintze-Schäfermeier (Mi)"
+    trainer: "Claudia Kassel (Montag) & Hella Hintze-Schäfermeier (Mittwoch)"
 ---
