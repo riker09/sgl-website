@@ -27,8 +27,4 @@ subgroups:
     contact: "judo@sg-lagesbuettel.de"
     photos: ["judo-eltern-kind-1.webp", "judo-eltern-kind-2.webp"]
     text: "Kinder im Alter von 3 bis 6 Jahren trainieren zusammen mit ihren Eltern. Neben den ersten Judo-Techniken wie Fallübungen, Haltetechniken und Würfen arbeiten wir mit spielerischen Übungen am Gleichgewicht, am Körpergefühl und am Selbstbewusstsein der Kinder. Wichtig ist, dass ein Elternteil an den Übungsstunden immer dabei ist."
-  - title: "Krav Maga, 18+"
-    times:
-      - "Do 18:15 – 19:30 Uhr"
-    contact: "sparte-sv@sg-lagesbuettel.de"
 ---

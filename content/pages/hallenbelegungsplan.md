@@ -50,8 +50,6 @@ title: 'Hallenbelegungsplan'
 
 16:30 - 18:00 Uhr Ju Jutsu Jugendliche
 
-18:15 - 19:30 Uhr Krav Maga 18+
-
 ## Freitag
 10:30 - 12:00 Uhr Kindergarten
 
