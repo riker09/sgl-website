@@ -10,6 +10,12 @@ ul {
   list-style: disc;
 }
 
+/* Header navigation: no list bullets, no indent */
+nav ul {
+  list-style: none;
+  margin-left: 0;
+}
+
 p, ol, ul {
   line-height: 1.5;
   margin-bottom: .8rem;
@@ -37,6 +43,7 @@ h6 {
 }
 
 .dialog-content img {
+  width: 100%;
   margin-bottom: 1.2rem;
   margin-left: auto;
   margin-right: auto;
@@ -44,11 +51,7 @@ h6 {
 
 /* Modal background */
 ::backdrop {
-  background: linear-gradient(135deg,
-    rgba(36, 137, 13, 0.25),      /* brand (light) */
-    rgba(26, 102, 10, 0.65),     /* brand-dark */
-    rgba(74, 222, 128, 0.25)      /* brand-light */
-  );
+  background: rgba(0, 0, 0, 0.6);
 }
 
 /** Table **/
