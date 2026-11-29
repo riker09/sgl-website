@@ -1,12 +1,12 @@
-ol, ul {
+.content ol, .content ul {
   margin-left: 2rem
 }
 
-ol {
+.content ol {
   list-style: upper-roman;
 }
 
-ul {
+.content ul {
   list-style: disc;
 }
 
@@ -79,4 +79,16 @@ table tbody tr {
 }
 table td, table th {
   padding: 0.2rem 0.5rem;
+}
+
+/* Sport accordion */
+@media (min-width: 768px) {
+  .sport-card.expanded { grid-column: 1 / -1; }
+}
+.sport-card.expanded {
+  border-color: var(--color-brand-light);
+  box-shadow: 0 0 0 2px var(--color-brand-light);
+}
+.sport-card.expanded .sport-chevron {
+  transform: rotate(180deg);
 }

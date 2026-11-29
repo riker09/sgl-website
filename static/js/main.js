@@ -16,6 +16,25 @@ document.querySelectorAll('#termine .item .cursor-pointer').forEach((item) => {
 });
 
 const dialog = document.querySelector('#dialog');
+
+// Sport accordion: click a card to expand its detail panel (one open at a time)
+document.querySelectorAll('.sport-card').forEach((card) => {
+  const toggle = card.querySelector('.sport-card-toggle');
+  const panel = card.querySelector('.sport-panel');
+  toggle.addEventListener('click', () => {
+    const isOpen = card.classList.contains('expanded');
+    document.querySelectorAll('.sport-card.expanded').forEach((open) => {
+      open.classList.remove('expanded');
+      open.querySelector('.sport-panel').classList.add('hidden');
+      open.querySelector('.sport-card-toggle').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      card.classList.add('expanded');
+      panel.classList.remove('hidden');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
 const dialogShowBtn = document.querySelectorAll('.dialog-btn');
 const dialogCloseBtn = document.querySelector('dialog button');
 
