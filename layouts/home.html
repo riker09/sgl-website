@@ -17,6 +17,7 @@
 <section id="sv" class="py-24 max-w-7xl mx-auto px-4 sm:px-6">
   <h2 class="text-4xl font-black uppercase">Allgemeiner <span class="text-brand-light">Sport</span></h2>
   <p class="mt-3 text-stone-500 text-sm">Karte anklicken für Details zu den Gruppen.</p>
+  <!-- SV tiles: Main tiles for Sparte SV -->
   <div class="mt-8 grid md:grid-cols-3 gap-4 items-start">
     {{ range $i, $g := sort (where .Site.RegularPages "Section" "sport") "Weight" }}
     <div class="sport-card rounded-3xl overflow-hidden border border-stone-200 hover:border-brand-light transition group">
@@ -189,7 +190,7 @@
   <img src="{{ $sporthallenboden.RelPermalink }}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-25" />
   <div class="absolute inset-0 bg-stone-950/85"></div>
   <div class="relative max-w-2xl mx-auto px-4 sm:px-6">
-    <h2 class="text-4xl font-black uppercase text-center text-stone-50">Termine <span class="text-xs font-medium text-stone-500 uppercase">(Beispiel)</span></h2>
+    <h2 class="text-4xl font-black uppercase text-center text-stone-50">Termine</h2>
     <div class="mt-10 divide-y divide-stone-700/60 border-y border-stone-700/60">
       {{ range (where .Site.RegularPages "Section" "termin") }}
         <div class="item">
