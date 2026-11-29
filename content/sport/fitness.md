@@ -9,7 +9,7 @@ contact: "sparte-sv@sg-lagesbuettel.de"
 subgroups:
   - title: "Yoga"
     times:
-      - "Mo 17:30 – 18:45 Uhr (im DGH)"
+      - "Mo 19:00 – 20:15 Uhr (im DGH)"
     trainer: "Irina Lieder"
     contact: "yoga@sg-lagesbuettel.de"
     text: "Yoga lässt sich buchstäblich vom 5. bis zum 100. Lebensjahr praktizieren. Anders als bei vielen anderen Sportarten passt sich Yoga Ihrem Körper genauso an wie Ihr Körper dem Yoga – der Weg ist das Ziel! Mit sanft fordernden Übungen des Hatha-Yogas kommen die Bewegungen des Körpers und der Atem in einen harmonischen Fluss, der Geist wird dabei auf die Bewegungen konzentriert ausgerichtet. Gleichgewicht, Kraft, Flexibilität und Entspannung auf ganzheitlicher Ebene werden gefördert."

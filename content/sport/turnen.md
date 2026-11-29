@@ -7,10 +7,10 @@ weight: 2
 intro: "In der Hauptgruppe Kinder- und Jugendturnen haben wir ein altersgerechtes Angebot für Kinder und Jugendliche bis 14 Jahre. Ein motiviertes Team von Übungsleiter*innen sorgt stets mit neuen Herausforderungen für die notwendige Abwechslung."
 contact: ""
 subgroups:
-  - title: "Kinderturnen, bis 3 Jahre"
+  - title: "Eltern-Kind-Turnen, bis 3 Jahre"
     times:
-      - "Di 16:00 – 17:45 Uhr"
-    trainer: "Nadja Jeromin"
+      - "Di 16:00 – 17:30 Uhr"
+    trainer: "Eva Maria Stehr"
     contact: "kinder_bis3@sg-lagesbuettel.de"
     text: "Die Teilnahme ist vorher unbedingt per E-Mail anzumelden. Sehr wichtig ist auch die Anwesenheit eines Elternteils an den Übungsstunden."
   - title: "Kinderturnen, 3–8 Jahre"

@@ -9,15 +9,14 @@ contact: "gesund@sg-lagesbuettel.de"
 subgroups:
   - title: "Gesundheitssport 60+"
     times:
-      - "Mo 14:30 – 15:30 Uhr"
       - "Mo 15:45 – 16:45 Uhr"
     trainer: "Hella Hintze-Schäfermeier"
   - title: "Pilates"
     times:
-      - "Do 09:00 – 10:00 Uhr"
+      - "Do 18:15 – 19:30"
     trainer: "Erika Dittrich"
   - title: "Stuhlgymnastik"
     times:
-      - "Di 14:45 – 15:45 Uhr"
+      - "Mo 14:30 – 15:30 Uhr"
     trainer: "Erika Dittrich"
 ---

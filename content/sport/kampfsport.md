@@ -1,15 +1,15 @@
 ---
 title: "Kampfsport"
 emoji: "🥋"
-teaser: "Ju Jutsu · Judo · Krav Maga"
+teaser: "Ju-Jutsu · Judo · Krav Maga"
 image: ""
 weight: 3
-intro: "Kampfsport hört sich vielleicht etwas dramatisch an, jedoch geht es bei unseren Angeboten in den Gruppen Ju Jutsu, Judo und Krav Maga ausschließlich um angemessene Konfliktbewältigung und Verteidigung – und nicht um Angriff."
+intro: "Kampfsport hört sich vielleicht etwas dramatisch an, jedoch geht es bei unseren Angeboten in den Gruppen Ju-Jutsu, Judo und Krav Maga ausschließlich um angemessene Konfliktbewältigung und Verteidigung – und nicht um Angriff."
 contact: ""
 subgroups:
-  - title: "Ju Jutsu"
+  - title: "Ju-Jutsu"
     times:
-      - "Mo 18:00 – 19:30 Uhr (Erwachsene)"
+      - "Mo 17:30 – 19:00 Uhr (Erwachsene)"
       - "Do 16:30 – 18:00 Uhr (Jugendliche)"
     trainer: "Michael Fiedler & Federik Anspach"
     contact: "jujutsu@sg-lagesbuettel.de"
