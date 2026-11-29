@@ -1,6 +1,15 @@
 name: Plain JS Website per FTP übertragen
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/**'
+      - 'layouts/**'
+      - 'assets/**'
+      - 'static/**'
+      - 'hugo.yaml'
+      - '.github/workflows/deploy.yaml'
   repository_dispatch:
     types: [directus-update]
   workflow_dispatch: # Ermöglicht manuellen Start über die GitHub-Oberfläche
