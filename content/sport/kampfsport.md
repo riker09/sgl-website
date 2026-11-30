@@ -1,10 +1,10 @@
 ---
 title: "Kampfsport"
 emoji: "🥋"
-teaser: "Ju-Jutsu · Judo · Krav Maga"
+teaser: "Ju-Jutsu · Judo"
 image: ""
 weight: 3
-intro: "Kampfsport hört sich vielleicht etwas dramatisch an, jedoch geht es bei unseren Angeboten in den Gruppen Ju-Jutsu, Judo und Krav Maga ausschließlich um angemessene Konfliktbewältigung und Verteidigung – und nicht um Angriff."
+intro: "Kampfsport hört sich vielleicht etwas dramatisch an, jedoch geht es bei unseren Angeboten in den Gruppen Ju-Jutsu und Judo ausschließlich um angemessene Konfliktbewältigung und Verteidigung – und nicht um Angriff."
 contact: ""
 subgroups:
   - title: "Ju-Jutsu"
