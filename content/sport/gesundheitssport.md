@@ -14,9 +14,9 @@ subgroups:
   - title: "Pilates"
     times:
       - "Do 18:15 – 19:30"
-    trainer: "Erika Dittrich"
+    trainer: "Irina Lieder"
   - title: "Stuhlgymnastik"
     times:
       - "Mo 14:30 – 15:30 Uhr"
-    trainer: "Erika Dittrich"
+    trainer: "Hella Hintze-Schäfermeier"
 ---
