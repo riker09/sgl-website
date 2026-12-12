@@ -13,41 +13,55 @@
   </div>
 </section>
 
-<!-- Termine -->
-<section id="termine" class="py-24 bg-stone-50 border-b border-stone-100">
-  <div class="max-w-2xl mx-auto px-4 sm:px-6">
-    <h2 class="text-4xl font-black uppercase text-center">Termine</h2>
-    {{ $all := where .Site.RegularPages "Section" "termin" }}
-    {{ $today := time.AsTime (time.Format "2006-01-02" now) }}
-    {{ $upcoming := sort (where $all "Date" ">=" $today) "Date" "asc" }}
-    {{ $past := first 3 (sort (where (where $all "Date" "<" $today) "Date" ">=" ($today.AddDate 0 0 -90)) "Date" "desc") }}
-    <div class="mt-10 divide-y divide-stone-200 border-y border-stone-200">
-      {{ if not $upcoming }}<p class="py-5 text-stone-500">Aktuell sind keine kommenden Termine geplant.</p>{{ end }}
-      {{ range $upcoming }}
-        <div class="item">
-          <div class="flex items-center justify-between py-5 cursor-pointer">
-            <span class="font-semibold text-stone-800">{{ .Title }}</span>
-            <span class="text-brand font-semibold">{{ .Date | time.Format "02.01." }}</span>
-          </div>
-          <div class="hidden text-stone-600 content">
-            {{ .Content }}
-          </div>
-        </div>
-      {{ end }}
-    </div>
-    {{ with $past }}
-    <details class="mt-6">
-      <summary class="cursor-pointer select-none text-xs uppercase tracking-[0.25em] text-stone-500 hover:text-stone-800">Vergangene Termine</summary>
-      <div class="mt-4 divide-y divide-stone-200">
-        {{ range . }}
-        <div class="flex items-center justify-between py-4">
-          <span class="text-stone-500 line-through decoration-stone-400">{{ .Title }}</span>
-          <span class="text-stone-500 text-sm">✓ hat stattgefunden · {{ .Date | time.Format "02.01." }}</span>
-        </div>
+<!-- Aktuelles & Termine -->
+<section id="aktuelles" class="py-24 bg-stone-50 border-b border-stone-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 lg:gap-16">
+    <div>
+      <h2 class="text-3xl font-black uppercase">Aktuelles</h2>
+      {{ $news := where .Site.RegularPages "Section" "aktuelles" }}
+      <div class="mt-6 divide-y divide-stone-200 border-y border-stone-200">
+        {{ range first 4 (sort $news "Date" "desc") }}
+        <a href="{{ .RelPermalink }}" class="flex items-baseline justify-between gap-4 py-3.5 group">
+          <span class="font-semibold text-stone-800 group-hover:text-brand transition">{{ .Title }}</span>
+          <span class="text-sm text-stone-500 shrink-0">{{ .Date | time.Format "02.01.06" }}</span>
+        </a>
         {{ end }}
       </div>
-    </details>
-    {{ end }}
+    </div>
+    <div id="termine">
+      <h2 class="text-3xl font-black uppercase">Termine</h2>
+      {{ $all := where .Site.RegularPages "Section" "termin" }}
+      {{ $today := time.AsTime (time.Format "2006-01-02" now) }}
+      {{ $upcoming := sort (where $all "Date" ">=" $today) "Date" "asc" }}
+      {{ $past := first 3 (sort (where (where $all "Date" "<" $today) "Date" ">=" ($today.AddDate 0 0 -90)) "Date" "desc") }}
+      <div class="mt-6 divide-y divide-stone-200 border-y border-stone-200">
+        {{ if not $upcoming }}<p class="py-3.5 text-stone-500">Aktuell sind keine kommenden Termine geplant.</p>{{ end }}
+        {{ range $upcoming }}
+          <div class="item">
+            <div class="flex items-center justify-between py-3.5 cursor-pointer">
+              <span class="font-semibold text-stone-800">{{ .Title }}</span>
+              <span class="text-brand font-semibold">{{ .Date | time.Format "02.01." }}</span>
+            </div>
+            <div class="hidden text-stone-600 content">
+              {{ .Content }}
+            </div>
+          </div>
+        {{ end }}
+      </div>
+      {{ with $past }}
+      <details class="mt-4">
+        <summary class="cursor-pointer select-none text-xs uppercase tracking-[0.25em] text-stone-500 hover:text-stone-800">Vergangene Termine</summary>
+        <div class="mt-3 divide-y divide-stone-200">
+          {{ range . }}
+          <div class="flex items-center justify-between py-3">
+            <span class="text-stone-500 line-through decoration-stone-400">{{ .Title }}</span>
+            <span class="text-stone-500 text-sm">✓ hat stattgefunden · {{ .Date | time.Format "02.01." }}</span>
+          </div>
+          {{ end }}
+        </div>
+      </details>
+      {{ end }}
+    </div>
   </div>
 </section>
 
@@ -259,22 +273,6 @@
     </div>
   </div>
   {{ end }}
-</section>
-
-<!-- Aktuelles -->
-<section id="aktuelles" class="py-24 max-w-7xl mx-auto px-4 sm:px-6">
-  <h2 class="text-4xl font-black uppercase">Aktuelles</h2>
-  <div class="mt-8 grid md:grid-cols-3 gap-4">
-    {{ $news := where .Site.RegularPages "Section" "aktuelles" }}
-    {{ range first 3 (sort $news "Date" "desc") }}
-    <article class="rounded-3xl border border-stone-200 bg-white p-6 flex flex-col">
-      <span class="text-xs uppercase tracking-widest text-brand font-semibold">{{ .Date | time.Format "02.01.2006" }}</span>
-      <h3 class="mt-2 text-lg font-bold">{{ .Title }}</h3>
-      <p class="mt-2 text-sm text-stone-600 flex-1">{{ .Summary | plainify | truncate 160 }}</p>
-      <a href="{{ .RelPermalink }}" class="mt-4 text-sm font-semibold text-brand hover:underline">Weiterlesen →</a>
-    </article>
-    {{ end }}
-  </div>
 </section>
 
 <!-- ÜL-Team gesucht -->
