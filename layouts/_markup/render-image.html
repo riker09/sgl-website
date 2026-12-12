@@ -1,0 +1,17 @@
+{{/*
+  Render hook for images in Markdown content.
+  Resolves `src` against /assets (e.g. `images/kkv/blasrohr1.jpg`),
+  publishes and renders it. Falls back to the raw src for anything
+  that is not an asset (external URLs, static/ files).
+*/}}
+{{ $src := .Destination }}
+{{ $alt := .PlainText }}
+{{ $img := "" }}
+{{ if not (urls.Parse $src).IsAbs }}
+  {{ $img = resources.Get $src }}
+{{ end }}
+{{ if $img }}
+  <img src="{{ $img.RelPermalink }}" alt="{{ $alt }}" loading="lazy" decoding="async" />
+{{ else }}
+  <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy" decoding="async" />
+{{ end }}
