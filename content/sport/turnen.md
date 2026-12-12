@@ -17,7 +17,7 @@ subgroups:
     times:
       - "Mi 15:30 – 16:15 Uhr (3–5 Jahre)"
       - "Mi 16:30 – 17:15 Uhr (6–8 Jahre)"
-    trainer: "Sanda Wiechmann, unterstützt durch Nadja Jeromin, Melanie Hintze & Volker Thiel"
+    trainer: "Sandra Wiechmann, Nadja Jeromin, Melanie Hintze, Volker Thiel"
     contact: "kinderturnen@sg-lagesbuettel.de"
     photos: ["kinderturnen-1.jpg", "kinderturnen-2.jpg"]
   - title: "Rhythmische Bewegungen, ab 8 Jahre"

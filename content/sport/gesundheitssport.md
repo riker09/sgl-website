@@ -1,7 +1,7 @@
 ---
 title: "Gesundheitssport"
 emoji: "💚"
-teaser: "60+ · Pilates · Stuhlgymnastik"
+teaser: "Gesundheitssport 60+ · Pilates · Stuhlgymnastik"
 image: ""
 weight: 4
 intro: "Im Gesundheitssport wird Alles angeboten, was der körperlichen Gesundheit gut tut. Jede macht so viel und das Ganze so gut, wie sie es kann. Die sportliche Leistung steht nicht im Vordergrund – die Aufrechterhaltung der Beweglichkeit des Körpers steht im Vordergrund."
