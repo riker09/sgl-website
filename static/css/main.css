@@ -84,6 +84,11 @@ table {
   border-collapse: collapse;
   margin-bottom: 1rem;
   width: 100%;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+table a[href^="mailto:"] {
+  white-space: nowrap;
 }
 table thead tr {
   background-color: var(--color-brand); /* Deine Wunschfarbe */
