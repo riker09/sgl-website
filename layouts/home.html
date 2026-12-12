@@ -237,74 +237,28 @@
 <!-- Gesellschaftsspiele -->
 <section id="spiele" class="py-24 max-w-7xl mx-auto px-4 sm:px-6">
   <h2 class="text-4xl font-black uppercase">Gesellschafts<span class="text-brand-light">spiele</span></h2>
-  <p class="mt-3 text-stone-500 text-sm">Karte anklicken für Details.</p>
-  <div class="mt-8 grid md:grid-cols-3 gap-4 items-start">
-    {{ range $i, $g := sort (where .Site.RegularPages "Section" "spiele") "Weight" }}
-    <div class="sport-card rounded-3xl overflow-hidden border border-stone-200 hover:border-brand-light transition group">
-      <button type="button" class="sport-card-toggle block w-full text-left cursor-pointer"
-              aria-expanded="false" aria-controls="panel-spiele-{{ $g.File.ContentBaseName }}">
-        {{ if $g.Params.image }}
-        <span class="relative block min-h-[280px] overflow-hidden">
-          {{ with resources.Get (printf "images/spiele/%s" $g.Params.image) }}
-            <img src="{{ .RelPermalink }}" alt="{{ $g.Title }}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
-          {{ else }}
-            <div class="absolute inset-0 w-full h-full bg-stone-200 flex items-center justify-center">
-              <span class="text-stone-500">Bild nicht gefunden</span>
-            </div>
-          {{ end }}
-          <span class="absolute inset-0 bg-gradient-to-t from-stone-950 to-transparent"></span>
-          <span class="absolute bottom-0 inset-x-0 p-6 flex items-end justify-between gap-4">
-            <span>
-              <span class="block text-stone-100 text-xl font-bold">{{ $g.Params.emoji }} {{ $g.Title }}</span>
-              <span class="block text-stone-100/80 text-sm mt-1">{{ $g.Params.teaser }}</span>
-            </span>
-            <svg class="sport-chevron h-6 w-6 shrink-0 text-stone-100 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
-          </span>
-        </span>
-        {{ else }}
-        <span class="block bg-stone-100 p-6 min-h-[280px] flex flex-col justify-between">
-          <span class="text-xl font-bold">{{ $g.Params.emoji }} {{ $g.Title }}</span>
-          <span class="flex items-end justify-between gap-4">
-            <span class="text-stone-700 text-sm">{{ $g.Params.teaser }}</span>
-            <svg class="sport-chevron h-6 w-6 shrink-0 text-stone-400 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
-          </span>
-        </span>
-        {{ end }}
-      </button>
-      <div id="panel-spiele-{{ $g.File.ContentBaseName }}" class="sport-panel hidden border-t border-stone-200 bg-white">
-        <div class="p-6 md:p-8">
-          {{ with $g.Params.intro }}<p class="text-stone-600">{{ . }}</p>{{ end }}
-          <div class="mt-6 grid md:grid-cols-2 gap-4">
-            {{ range $g.Params.subgroups }}
-            <article class="rounded-2xl bg-stone-50 border border-stone-100 p-5">
-              <h3 class="text-lg font-bold">{{ .title }}</h3>
-              {{ with .times }}<ul class="ml-0 mt-2 list-none space-y-0.5 pl-0 text-sm text-stone-600">{{ range . }}<li><span class="font-semibold text-stone-900">🕐</span> {{ . }}</li>{{ end }}</ul>{{ end }}
-              {{ with .text }}<p class="text-sm mt-3 text-stone-700">{{ . }}</p>{{ end }}
-              {{ if .photos }}
-              <div class="flex gap-2 mt-3">
-                {{ range .photos }}
-                {{ $photo := resources.Get (printf "images/spiele/%s" .) }}
-                {{ if $photo }}
-                  <img src="{{ $photo.RelPermalink }}" alt="" class="h-24 w-32 object-cover rounded-lg" loading="lazy" />
-                {{ else }}
-                  <div class="h-24 w-32 bg-stone-200 flex items-center justify-center">
-                    <span class="text-stone-500 text-xs">Foto nicht gefunden</span>
-                  </div>
-                {{ end }}
-                {{ end }}
-              </div>
-              {{ end }}
-              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 text-sm">
-                {{ with .contact }}<a href="mailto:{{ . }}" class="text-stone-500 hover:underline">✉️ {{ . }}</a>{{ end }}
-              </div>
-            </article>
-            {{ end }}
-          </div>
-        </div>
-      </div>
+  {{ range $g := sort (where .Site.RegularPages "Section" "spiele") "Weight" }}
+  <div class="mt-8 grid md:grid-cols-2 gap-10 items-start">
+    <div>
+      {{ with $g.Params.intro }}<p class="text-stone-600">{{ . }}</p>{{ end }}
+      {{ range $g.Params.subgroups }}
+      <h3 class="mt-6 text-lg font-bold">{{ $g.Params.emoji }} {{ .title }}</h3>
+      {{ with .times }}
+      <ul class="ml-0 mt-2 list-none space-y-0.5 pl-0 text-sm text-stone-600">{{ range . }}<li><span class="font-semibold text-stone-900">🕐</span> {{ . }}</li>{{ end }}</ul>
+      {{ end }}
+      {{ with .text }}<p class="mt-3 text-sm text-stone-700">{{ . }}</p>{{ end }}
+      {{ with .contact }}<a href="mailto:{{ . }}" class="mt-3 inline-block text-sm text-stone-500 hover:underline">✉️ {{ . }}</a>{{ end }}
+      {{ end }}
     </div>
-    {{ end }}
+    <div>
+      {{ with $g.Params.image }}
+      {{ with resources.Get (printf "images/spiele/%s" .) }}
+      <img src="{{ .RelPermalink }}" alt="{{ $g.Title }}" class="w-full h-auto" />
+      {{ end }}
+      {{ end }}
+    </div>
   </div>
+  {{ end }}
 </section>
 
 <!-- Aktuelles -->

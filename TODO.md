@@ -23,7 +23,7 @@
 ## Design & Build
 
 - [ ] Heading-Drift: nicht gelayertes main.css überschreibt Tailwind-Utilities — Hero-`<h1>` rendert mit 3rem statt `text-8xl`, Sektions-`<h2>` mit 1.5rem statt `text-4xl`; entscheiden: main.css in `@layer base` legen oder aktuellen Look akzeptieren
-- [ ] Tile-Markup dreifach dupliziert (SV/KKV/Spiele in home.html) — bei Gelegenheit in ein Partial ziehen
+- [ ] Tile-Markup zweifach dupliziert (SV/KKV in home.html) — bei Gelegenheit in ein Partial ziehen; Gesellschaftsspiele ist inzwischen eine statische Sektion ohne Tile-Markup
 - [ ] Navigation wächst (10 Einträge) — bei weiteren Seiten ggf. gruppieren (Dropdown) oder Footer-Navigation ergänzen
 
 ## Branding
