@@ -6,3 +6,4 @@ buildFuture: true
 uglyURLs: true
 permalinks:
   pages: "/:slug/"
+  aktuelles: "/aktuelles/:filename"
