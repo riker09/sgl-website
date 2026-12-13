@@ -1,6 +1,7 @@
 ---
 date: '2026-05-31T10:53:03+02:00'
 draft: false
+slug: 'jugendtreff'
 title: 'Jugendtreff der SG'
 pinned: true
 ---
