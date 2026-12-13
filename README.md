@@ -46,11 +46,12 @@ Siehe auch `ANGEBOTE.md` für die vollständige Übersicht.
 
 ### Voraussetzungen
 
-- [Hugo Extended](https://gohugo.io/installation/) (Version ≥ 0.120)
+- [mise](https://mise.jdx.dev/) – verwaltet die Toolchain (Node, Hugo); nach dem Klonen einmal `mise install` ausführen
 
 ### Lokaler Start
 
 ```bash
+mise install
 hugo server
 ```
 
@@ -81,6 +82,12 @@ dann Baseline erzeugen (siehe unten).
 
 Jeder Push wird automatisch gegen committete Referenz-Screenshots
 (Baselines) verglichen; bei Abweichungen wird der Deploy blockiert.
+
+Vor dem ersten Lauf die Seite bauen:
+
+```bash
+hugo --minify
+```
 
 ```bash
 npm run test:visual:docker   # Test in Podman-Image (empfohlen)
