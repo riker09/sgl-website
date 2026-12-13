@@ -74,6 +74,33 @@ hugo new kkv/neue-sportart.md
 hugo new termin/2026/neuer-termin.md
 ```
 
+Neue Seite auch in `tests/visual/pages.spec.ts` ergänzen (URL + Name),
+dann Baseline erzeugen (siehe unten).
+
+## Visual Regression Tests (Playwright)
+
+Jeder Push wird automatisch gegen committete Referenz-Screenshots
+(Baselines) verglichen; bei Abweichungen wird der Deploy blockiert.
+
+```bash
+npm run test:visual:docker   # Test in Podman-Image (empfohlen)
+npm run test:visual:update   # Baselines bei beabsichtigter Änderung neu erzeugen
+npm run report               # HTML-Report mit Diff-Ansicht öffnen
+```
+
+Wichtig:
+
+- Baselines liegen in `tests/visual/*-snapshots/` und werden **mitgecommitet**.
+- Änderungen an Baselines immer im HTML-Report prüfen (`npm run report`)
+  und zusammen mit der Template-/CSS-Änderung in einem Commit pushen.
+- Baselines nur im Podman-Image bzw. CI erzeugen — nie nativ am Host
+  (Schrift-/AA-Unterschiede würden sonst in CI fälschlich rot schlagen).
+- Bei einem Playwright-Image-Upgrade: Tag in `package.json` (Scripts) und
+  `.github/workflows/deploy.yaml` gemeinsam anpassen, dann alle Baselines
+  mit `--update-snapshots` neu erzeugen und separat committen.
+- Dynamische Inhalte (Aktuelles/Termine auf der Startseite) sind per
+  `mask` ausgenommen — Layout drumherum wird trotzdem geprüft.
+
 ## Deployment
 
 Die Seite wird automatisch veröffentlicht via GitHub Actions auf  

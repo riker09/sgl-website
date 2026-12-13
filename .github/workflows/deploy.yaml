@@ -17,7 +17,40 @@ on:
   workflow_dispatch: # Ermöglicht manuellen Start über die GitHub-Oberfläche
 
 jobs:
+  visual:
+    name: Visual regression (Playwright)
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v6
+
+      - name: Setup Hugo (muss zur lokal genutzten Version passen!)
+        run: |
+          curl -fsSL https://github.com/gohugoio/hugo/releases/download/v0.171.0/hugo_0.171.0_linux-amd64.tar.gz | tar xz hugo
+          mv hugo /usr/local/bin/hugo
+          hugo version
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Build Site
+        run: hugo --minify
+
+      - name: Visual tests (Vergleich gegen Committete Baselines)
+        run: npx playwright test
+
+      - name: Report hochladen (bei Fehlschlag)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
+
   deploy:
+    needs: visual
     runs-on: ubuntu-latest
     steps:
       - name: Code auschecken
@@ -26,7 +59,7 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3.2.1
         with:
-          hugo-version: '0.165.0'
+          hugo-version: '0.171.0' # angeglichen an lokale Version (visual job)
 
       - name: Build Site
         run: hugo --minify
