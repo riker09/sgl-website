@@ -18,7 +18,7 @@
 <section id="aktuelles" class="py-24 bg-stone-50 border-b border-stone-100">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 lg:gap-16">
     <div>
-      <h2 class="text-3xl font-black uppercase">{{ with site.GetPage "/aktuelles" }}<a href="{{ .RelPermalink }}" class="hover:text-brand transition">Aktuelles</a>{{ else }}Aktuelles{{ end }}</h2>
+      <h2 class="text-3xl font-black uppercase">{{ with site.GetPage "/aktuelles" }}<a href="{{ .RelPermalink }}" class="hover:text-brand transition">{{ .Title }}</a>{{ else }}Aktuelles{{ end }}</h2>
       {{ $news := where .Site.RegularPages "Section" "aktuelles" }}
       <div class="mt-6 divide-y divide-stone-200 border-y border-stone-200">
         {{ range first 4 (sort $news "Date" "desc") }}
@@ -28,7 +28,7 @@
         </a>
         {{ end }}
       </div>
-      {{ with site.GetPage "/aktuelles" }}<a href="{{ .RelPermalink }}" class="mt-4 inline-block text-sm font-semibold text-brand hover:underline">Alle Neuigkeiten →</a>{{ end }}
+      {{ with site.GetPage "/aktuelles" }}<a href="{{ .RelPermalink }}" class="mt-4 inline-block text-sm font-semibold text-brand hover:underline">Alle Beiträge →</a>{{ end }}
     </div>
     <div id="termine">
       <h2 class="text-3xl font-black uppercase">Termine</h2>
