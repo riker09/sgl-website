@@ -15,6 +15,37 @@ document.querySelectorAll('#termine .item .cursor-pointer').forEach((item) => {
   });
 });
 
+// Mobile menu (hamburger)
+const menuToggle = document.querySelector('#menu-toggle');
+const mobileMenu = document.querySelector('#mobile-menu');
+
+if (menuToggle && mobileMenu) {
+  const setMenu = (open) => {
+    mobileMenu.classList.toggle('hidden', !open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    menuToggle.querySelector('.icon-open').classList.toggle('hidden', open);
+    menuToggle.querySelector('.icon-close').classList.toggle('hidden', !open);
+  };
+
+  menuToggle.addEventListener('click', () => {
+    setMenu(mobileMenu.classList.contains('hidden'));
+  });
+
+  // Close the menu when a link is tapped
+  mobileMenu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  // Escape closes the menu
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
+}
+
 const dialog = document.querySelector('#dialog');
 
 // Sport accordion: click a card to expand its detail panel (one open at a time)
