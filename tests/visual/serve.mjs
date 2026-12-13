@@ -1,11 +1,24 @@
 // Zero-dependency static file server for the built site (dist/).
 // Used by playwright's webServer so no extra packages are needed.
 import { createServer } from "node:http";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 
 const ROOT = "dist";
 const PORT = 4173;
+
+// Fail fast when there is no built site.
+if (!existsSync(join(ROOT, "index.html"))) {
+  console.error(
+    `✗ Keine gebaute Website in ${ROOT}/ gefunden (${ROOT}/index.html fehlt).
+
+  Bitte zuerst Hugo ausführen, dann den Test erneut starten:
+
+      hugo --minify`
+  );
+  process.exit(1);
+}
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
