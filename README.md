@@ -3,7 +3,7 @@
 Website des Sportvereins **SG Lagesbüttel**.  
 Sport. Schießen. Gemeinsam.
 
-> 🌐 Live: <https://static.sg-lagesbüttel.de/>
+> 🌐 Live: <https://sg-lagesbuettel.de/> (Staging: <https://static.sg-lagesbuettel.de/>)
 
 ---
 

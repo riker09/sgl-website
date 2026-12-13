@@ -1,0 +1,2 @@
+# Eigene 404-Seite ausliefern
+ErrorDocument 404 /404.html
