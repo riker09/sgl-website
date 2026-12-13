@@ -16,6 +16,8 @@ const PAGES: Array<[string, string]> = [
   ["/downloads.html", "downloads"],
   ["/hallenbelegungsplan.html", "hallenbelegungsplan"],
   ["/sportverbund-schwuelper.html", "sportverbund-schwuelper"],
+  ["/aktuelles.html", "aktuelles-archiv"],
+  ["/aktuelles/2026-12-13-neue-website.html", "aktuelles-neue-website"],
   ["/aktuelles/2025-12-06-adventssingen.html", "aktuelles-adventssingen"],
   ["/aktuelles/2026-01-10-weihnachtsbaeume.html", "aktuelles-weihnachtsbaeume"],
   ["/aktuelles/2026-04-04-osterfeuer.html", "aktuelles-osterfeuer"],

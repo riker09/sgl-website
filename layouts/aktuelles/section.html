@@ -1,0 +1,25 @@
+{{ define "main" }}
+<section class="py-24 max-w-3xl mx-auto px-4 sm:px-6">
+  <h1 class="text-4xl font-black uppercase">Aktuelles</h1>
+  <p class="mt-3 text-stone-500 text-sm">Alle Neuigkeiten rund um die SG Lagesbüttel.</p>
+
+  {{ $news := sort .Pages "Date" "desc" }}
+  {{ $dayShort := slice "So." "Mo." "Di." "Mi." "Do." "Fr." "Sa." }}
+  {{ $years := slice }}
+  {{ range $news }}
+    {{ if not (in $years .Date.Year) }}{{ $years = $years | append .Date.Year }}{{ end }}
+  {{ end }}
+  {{ range $years }}
+  {{ $year := . }}
+  <h2 class="mt-12 text-2xl font-black uppercase text-brand-light">{{ $year }}</h2>
+  <div class="mt-4 divide-y divide-stone-200 border-y border-stone-200">
+    {{ range $news }}{{ if eq .Date.Year $year }}
+    <a href="{{ .RelPermalink }}" class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4 py-3.5 group">
+      <span class="font-semibold text-stone-800 group-hover:text-brand transition">{{ .Title }}</span>
+      <span class="text-stone-500 text-sm shrink-0 sm:text-right">{{ index $dayShort .Date.Weekday }} {{ .Date | time.Format "02.01.06" }}</span>
+    </a>
+    {{ end }}{{ end }}
+  </div>
+  {{ end }}
+</section>
+{{ end }}
