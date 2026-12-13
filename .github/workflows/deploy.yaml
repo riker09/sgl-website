@@ -28,7 +28,7 @@ jobs:
 
       - name: Setup Hugo (muss zur lokal genutzten Version passen!)
         run: |
-          curl -fsSL https://github.com/gohugoio/hugo/releases/download/v0.171.0/hugo_0.171.0_linux-amd64.tar.gz | tar xz hugo
+          curl -fsSL https://github.com/gohugoio/hugo/releases/download/v0.172.2/hugo_0.172.2_linux-amd64.tar.gz | tar xz hugo
           mv hugo /usr/local/bin/hugo
           hugo version
 
@@ -59,7 +59,7 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3.2.1
         with:
-          hugo-version: '0.171.0' # angeglichen an lokale Version (visual job)
+          hugo-version: '0.172.2' # angeglichen an lokale Version (visual job)
 
       - name: Build Site
         run: hugo --minify
