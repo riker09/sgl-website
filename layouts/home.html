@@ -92,7 +92,7 @@
         <span class="relative block min-h-[280px] overflow-hidden">
           {{ $img := resources.Get (printf "images/sport/%s" $g.Params.image) }}
           {{ if $img }}
-            <img src="{{ $img.RelPermalink }}" alt="{{ $g.Title }}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+            <img src="{{ $img.RelPermalink }}" alt="{{ $g.Title }}" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
           {{ else }}
             <div class="absolute inset-0 w-full h-full bg-stone-200 flex items-center justify-center">
               <span class="text-stone-500">Bild nicht gefunden</span>
@@ -172,7 +172,7 @@
         {{ if $g.Params.image }}
         <span class="relative block min-h-[280px] overflow-hidden">
           {{ with resources.Get (printf "images/kkv/%s" $g.Params.image) }}
-            <img src="{{ .RelPermalink }}" alt="{{ $g.Title }}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+            <img src="{{ .RelPermalink }}" alt="{{ $g.Title }}" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
           {{ else }}
               <div class="absolute inset-0 w-full h-full bg-stone-200 flex items-center justify-center">
                 <span class="text-stone-500">Bild nicht gefunden</span>
@@ -248,7 +248,7 @@
 
 <div class="overflow-hidden">
   {{ $sglagesbuettel := resources.Get "images/sg-lagesbuettel.jpg" }}
-  <img src="{{ $sglagesbuettel.RelPermalink }}" alt="SG Lagesbüttel e.V. Eingangsbereich" class="w-full h-auto object-cover" />
+  <img src="{{ $sglagesbuettel.RelPermalink }}" alt="SG Lagesbüttel e.V. Eingangsbereich" loading="lazy" width="1668" height="318" class="w-full h-auto object-cover" />
 </div>
 
 <!-- Gesellschaftsspiele -->
@@ -270,7 +270,7 @@
     <div>
       {{ with $g.Params.image }}
       {{ with resources.Get (printf "images/spiele/%s" .) }}
-      <img src="{{ .RelPermalink }}" alt="{{ $g.Title }}" class="w-full h-auto" />
+      <img src="{{ .RelPermalink }}" alt="{{ $g.Title }}" loading="lazy" width="428" height="419" class="w-full h-auto" />
       {{ end }}
       {{ end }}
     </div>
