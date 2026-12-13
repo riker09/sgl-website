@@ -2,7 +2,10 @@ import { test, expect, type Page } from "@playwright/test";
 
 const BASE = process.env.BASE_URL ?? "http://127.0.0.1:4173";
 
-/** [URL, baseline name] — kept in URL order for easy diffing. */
+/** [URL, baseline name] — only pages that are actually linked somewhere
+ *  (link-graph check 2026-12-13). content/sport, /kkv, /spiele, /termin are
+ *  front-matter data sources for home panels/rows; their auto-generated
+ *  standalone pages are orphans (empty h1 + chrome) → not tested. */
 const PAGES: Array<[string, string]> = [
   ["/", "home"],
   ["/impressum.html", "impressum"],
@@ -13,29 +16,10 @@ const PAGES: Array<[string, string]> = [
   ["/downloads.html", "downloads"],
   ["/hallenbelegungsplan.html", "hallenbelegungsplan"],
   ["/sportverbund-schwuelper.html", "sportverbund-schwuelper"],
-  ["/aktuelles/2025-11-22-drk-40-jahre.html", "aktuelles-drk-40-jahre"],
   ["/aktuelles/2025-12-06-adventssingen.html", "aktuelles-adventssingen"],
   ["/aktuelles/2026-01-10-weihnachtsbaeume.html", "aktuelles-weihnachtsbaeume"],
   ["/aktuelles/2026-04-04-osterfeuer.html", "aktuelles-osterfeuer"],
   ["/aktuelles/2026-05-31-jugendtreff.html", "aktuelles-jugendtreff"],
-  ["/kkv/blasrohr.html", "kkv-blasrohr"],
-  ["/kkv/bogenschiessen.html", "kkv-bogenschiessen"],
-  ["/kkv/dart.html", "kkv-dart"],
-  ["/kkv/kleinkaliber.html", "kkv-kleinkaliber"],
-  ["/kkv/luft-und-scatt.html", "kkv-luft-und-scatt"],
-  ["/kkv/sportpistole.html", "kkv-sportpistole"],
-  ["/sport/ballsport.html", "sport-ballsport"],
-  ["/sport/fitness.html", "sport-fitness"],
-  ["/sport/gesundheitssport.html", "sport-gesundheitssport"],
-  ["/sport/kampfsport.html", "sport-kampfsport"],
-  ["/sport/turnen.html", "sport-turnen"],
-  ["/sport/walking.html", "sport-walking"],
-  ["/spiele/gesellschaftsspiele.html", "spiele-gesellschaftsspiele"],
-  ["/termin/2026/adventssingen.html", "termin-adventssingen"],
-  ["/termin/2026/pflegearbeiten.html", "termin-pflegearbeiten"],
-  ["/termin/2026/rueckmeldung-jubilaeum.html", "termin-rueckmeldung-jubilaeum"],
-  ["/termin/2026/weihnachtsfeier-jugend.html", "termin-weihnachtsfeier-jugend"],
-  ["/termin/2026/weihnachtsschiessen.html", "termin-weihnachtsschiessen"],
 ];
 
 /** Regions whose *content* changes over time (Termine status, news)
