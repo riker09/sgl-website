@@ -1,2 +1,9 @@
 # Eigene 404-Seite ausliefern
 ErrorDocument 404 /404.html
+
+# Staging-Subdomain und www auf die Hauptdomain umleiten (301)
+# Wichtig: Diese Regeln müssen hier im Repo liegen — der Deploy überschreibt
+# die .htaccess im Docroot (sync: full), manuelle Panel-Änderungen wären sonst weg.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(static|www)\.sg-lagesbuettel\.de$ [NC]
+RewriteRule ^(.*)$ https://sg-lagesbuettel.de/$1 [R=301,L]

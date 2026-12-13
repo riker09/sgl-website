@@ -52,14 +52,14 @@ ein Re-Import wäre jederzeit über die Panel-Einstellung möglich.
       existieren. Solange `remote-path: /` unverändert bleibt, ist das
       unkritisch (Ziel = `static.`-Docroot mit Hugo-Dateien).
 
-## Phase 3 — Cutover (kurzes Fenster, nur Hoster-Panel)
+## Phase 3 — Cutover (kurzes Fenster, nur Hoster-Panel) — weitgehend erledigt 13.12.2026
 
-- [ ] IONOS-Panel: Zielverzeichnis der Domain `sg-lagesbuettel.de` auf den
-      bisherigen `static.`-Docroot umstellen.
-- [ ] Sicherstellen, dass die `www` → ohne-`www`-Weiterleitung (301)
-      weiterhin greift (Domain-Einstellung, nicht Docroot-abhängig).
-- [ ] TLS-Zertifikat für `sg-lagesbuettel.de` prüfen (bei IONOS i. d. R.
-      automatisch); danach Smoke-Tests:
+- [x] IONOS-Panel: `sg-lagesbuettel.de` → auf das Deploy-Verzeichnis
+      umgestellt (keine DNS-Änderung, alle Hostnamen zeigen auf denselben Server).
+- [x] TLS-Zertifikat für `sg-lagesbuettel.de`: nach Neu-Provisionierung im
+      Panel wieder intakt (Fernprobe 13.12.2026: Handshake OK, Smoke-Tests
+      inkl. 404-Seite und Sitemap erfolgreich).
+- [x] Smoke-Tests:
       - `https://sg-lagesbuettel.de/` → neue Startseite
       - eine Unterseite, ein Download, eine 404-URL
       - `https://www.sg-lagesbuettel.de/` → 301 auf Apex, Zertifikat ok
@@ -69,19 +69,10 @@ ein Re-Import wäre jederzeit über die Panel-Einstellung möglich.
 
 ## Phase 4 — Nacharbeit
 
-- [ ] Deploy-Workflow: `remote-path` bleibt unverändert (Zielverzeichnis ist
-      dasselbe). Einmal manuell via `workflow_dispatch` ausführen und
-      verifizieren, dass die Pipeline auf die jetzt live geschaltete Domain
-      deployt.
-- [ ] `static.sg-lagesbuettel.de` → 301 auf `sg-lagesbuettel.de`
-      umleiten, z. B. per `.htaccess` im gemeinsamen Docroot:
-      ```apacheconf
-      RewriteEngine On
-      RewriteCond %{HTTP_HOST} ^static\.sg-lagesbuettel\.de$ [NC]
-      RewriteRule ^(.*)$ https://sg-lagesbuettel.de/$1 [R=301,L]
-      ```
-      (Alternativ `static.` vorerst als Staging behalten — Canonical-URLs
-      zeigen bereits auf die Hauptdomain, Dubletten-Risiko ist gering.)
+- [ ] Redirect-Regeln pushen (`static.` und `www` → 301 auf
+      `sg-lagesbuettel.de` in `static/.htaccess`); der Push löst zugleich den
+      regulären Deploy aus und validiert die Pipeline end-to-end
+      (`workflow_dispatch` optional aus dem GitHub-UI).
 - [ ] Google Search Console: Property `https://sg-lagesbuettel.de/`
       bestätigen, neue Sitemap einreichen; ggf. WP-Alt-Sitemaps aus der
       GSC-Historie beobachten
