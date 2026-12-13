@@ -69,10 +69,11 @@ ein Re-Import wäre jederzeit über die Panel-Einstellung möglich.
 
 ## Phase 4 — Nacharbeit
 
-- [ ] Redirect-Regeln pushen (`static.` und `www` → 301 auf
-      `sg-lagesbuettel.de` in `static/.htaccess`); der Push löst zugleich den
-      regulären Deploy aus und validiert die Pipeline end-to-end
-      (`workflow_dispatch` optional aus dem GitHub-UI).
+- [x] Redirect-Regeln pushen (`static.` und `www` → 301 auf
+      `sg-lagesbuettel.de` in `static/.htaccess`) — erledigt 13.12.2026
+      (Commit `535a5dc`); der ausgelöste Deploy lief grün und validiert die
+      Pipeline damit end-to-end. Verifiziert: 301 mit Pfad-Erhaltung von
+      `static.` und `www` auf die Hauptdomain, Apex gesund (200, 404 aktiv).
 - [ ] Google Search Console: Property `https://sg-lagesbuettel.de/`
       bestätigen, neue Sitemap einreichen; ggf. WP-Alt-Sitemaps aus der
       GSC-Historie beobachten
