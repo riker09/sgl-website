@@ -74,11 +74,13 @@ ein Re-Import wäre jederzeit über die Panel-Einstellung möglich.
       (Commit `535a5dc`); der ausgelöste Deploy lief grün und validiert die
       Pipeline damit end-to-end. Verifiziert: 301 mit Pfad-Erhaltung von
       `static.` und `www` auf die Hauptdomain, Apex gesund (200, 404 aktiv).
-- [ ] Google Search Console: Property `https://sg-lagesbuettel.de/`
-      bestätigen, neue Sitemap einreichen; ggf. WP-Alt-Sitemaps aus der
-      GSC-Historie beobachten
-- [ ] Beobachtungsphase 1–2 Wochen: 404-Fehler, Crawling, externe Links
-      (Vereinsverzeichnisse, verbände) stichprobenartig prüfen
+- [x] Google Search Console: **nicht nötig** (Entscheidung 13.12.2026).
+      Der Verein betreibt kein SEO; die Zielgruppe kennt den Verein und die
+      Adresse. Google indiziert die neue Seite selbstständig (Sitemap ist
+      über robots.txt auffindbar); alte WP-URLs verschwinden nach einiger
+      Zeit von selbst aus dem Index.
+- [ ] Beobachtungsphase 1–2 Wochen: 404-Fehler, externe Links
+      (Vereinsverzeichnisse, Verbände) stichprobenartig prüfen
 - [ ] Alt-Backup: nach ~4 Wochen wp-content.zip/DB-Dump archivieren oder
       löschen, wenn kein Bedarf mehr besteht
 
