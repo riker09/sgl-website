@@ -39,13 +39,14 @@ test("archive: year headings and rows link to intact item pages", async ({
     expect(item.status(), `GET ${href}`).toBe(200);
     const html = await item.text();
     expect(html, `${href} has h1`).toContain("<h1");
-    expect(html, `${href} links back to archive`).toContain(
-      'href="/aktuelles.html"',
+    // Attribute quotes may be stripped by hugo --minify in CI builds
+    expect(html, `${href} links back to archive`).toMatch(
+      /href=["']?\/aktuelles\.html["']?/,
     );
 
-    const imgs = [...html.matchAll(/<img [^>]*src="([^"]+)"/g)].map(
-      (m) => m[1],
-    );
+    const imgs = [
+      ...html.matchAll(/<img\b[^>]*src=["']?([^"'\s>]+)/g),
+    ].map((m) => m[1]);
     for (const src of imgs) {
       const img = await request.get(new URL(src, itemUrl).href);
       expect(img.status(), `GET ${href} → img ${src}`).toBe(200);
