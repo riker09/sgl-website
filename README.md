@@ -87,11 +87,11 @@ dann Baseline erzeugen (siehe unten).
 Jeder Push wird automatisch gegen committete Referenz-Screenshots
 (Baselines) verglichen; bei Abweichungen wird der Deploy blockiert.
 
-Vor dem ersten Lauf die Seite bauen:
+Vor dem ersten Lauf die Seite bauen (mit Fixture-Seite via --buildDrafts):
 
 ```bash
 npm ci
-npm run build
+npm run build:test
 ```
 
 ```bash
@@ -116,7 +116,10 @@ Wichtig:
   mit `--update-snapshots` neu erzeugen und separat committen.
 - Dynamische Inhalte (Aktuelles/Termine auf der Startseite) werden für
   den Screenshot ausgeblendet, damit ihre Höhe den Vergleich nicht verschiebt.
-  Der Rest der Startseite wird weiterhin visuell geprüft.
+  Die Sektion selbst wird stattdessen über die Fixture-Seite geprüft:
+  `/visual-fixture.html` rendert News & Termine mit datumsrelativen
+  Fixtures (Heute/Morgen/Übermorgen, Hover-Zustand) — `draft: true`,
+  nur im Test-Build (`npm run build:test`), nie auf Produktion.
 
 ## Deployment
 

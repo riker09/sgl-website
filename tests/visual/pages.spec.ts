@@ -8,7 +8,10 @@ const BASE = process.env.BASE_URL ?? "http://127.0.0.1:4173";
  *  section on the home page below.
  *  content/sport, /kkv, /spiele, /termin are front-matter data sources for
  *  home panels/rows; their auto-generated standalone pages are orphans
- *  (empty h1 + chrome) → not tested. */
+ *  (empty h1 + chrome) → not tested.
+ *  Die Sektion selbst (News + Termine) wird separat gegen die Fixture-Seite
+ *  getestet (siehe unten) — dort liefern datumsrelative Dict-Fixtures
+ *  deterministisches Rendering ohne Content-Abhängigkeit. */
 const PAGES: Array<[string, string]> = [
   ["/", "home"],
   ["/impressum.html", "impressum"],
@@ -20,6 +23,36 @@ const PAGES: Array<[string, string]> = [
   ["/hallenbelegungsplan.html", "hallenbelegungsplan"],
   ["/sportverbund-schwuelper.html", "sportverbund-schwuelper"],
 ];
+
+/** Fixtur-Seite: nur im Test-Build (npm run build:test → hugo --buildDrafts)
+ *  gerendert, auf Produktion nie ausgespielt (draft: true). */
+const FIXTURE_URL = "/visual-fixture.html";
+
+async function gotoFixture(page: Page) {
+  const resp = await page.goto(`${BASE}${FIXTURE_URL}`, { waitUntil: "networkidle" });
+  if (resp?.status() === 404) {
+    test.skip(true, "Fixture-Seite fehlt im Build — npm run build:test ausführen");
+  }
+}
+
+/** Fehlende Stylesheets oder nicht angewendete Tailwind-Utilities lassen
+ *  auch das Erneuern der Baselines fehlschlagen — bewusst hart prüfen. */
+async function expectTailwindApplied(page: Page) {
+  for (const href of ["/css/tailwind.generated.css", "/css/main.css"]) {
+    const stylesheet = page.locator(`link[rel="stylesheet"][href="${href}"]`);
+    await expect(stylesheet, `Stylesheet ${href} is present`).toHaveCount(1);
+    await expect.poll(
+      () => stylesheet.evaluate((link) =>
+        link instanceof HTMLLinkElement && link.sheet !== null && link.sheet.cssRules.length > 0
+      ),
+      { message: `Stylesheet ${href} is loaded`, timeout: 3000 },
+    ).toBe(true);
+  }
+  await expect(page.locator("nav").first(), "Tailwind utilities are applied")
+    .toHaveCSS("display", "flex", { timeout: 3000 });
+  await expect(page.locator("#mobile-menu"), "Tailwind visibility is applied")
+    .toHaveCSS("display", "none", { timeout: 3000 });
+}
 
 /** fullPage capture doesn't reliably trigger native lazy loading below the
  *  viewport → scroll through the page first so every image is loaded, then
@@ -44,20 +77,7 @@ async function scrollThrough(page: Page) {
 for (const [path, name] of PAGES) {
   test(`visual: ${name}`, async ({ page }) => {
     await page.goto(`${BASE}${path}`, { waitUntil: "networkidle" });
-    for (const href of ["/css/tailwind.generated.css", "/css/main.css"]) {
-      const stylesheet = page.locator(`link[rel="stylesheet"][href="${href}"]`);
-      await expect(stylesheet, `Stylesheet ${href} is present`).toHaveCount(1);
-      await expect.poll(
-        () => stylesheet.evaluate((link) =>
-          link instanceof HTMLLinkElement && link.sheet !== null && link.sheet.cssRules.length > 0
-        ),
-        { message: `Stylesheet ${href} is loaded`, timeout: 3000 },
-      ).toBe(true);
-    }
-    await expect(page.locator("nav").first(), "Tailwind utilities are applied")
-      .toHaveCSS("display", "flex", { timeout: 3000 });
-    await expect(page.locator("#mobile-menu"), "Tailwind visibility is applied")
-      .toHaveCSS("display", "none", { timeout: 3000 });
+    await expectTailwindApplied(page);
     if (path === "/")
       await page.addStyleTag({ content: "section#aktuelles { display: none !important; }" });
     await scrollThrough(page);
@@ -66,3 +86,23 @@ for (const [path, name] of PAGES) {
     });
   });
 }
+
+test("visual: fixture aktuelles & termine", async ({ page }) => {
+  await gotoFixture(page);
+  await expectTailwindApplied(page);
+  await scrollThrough(page);
+  await expect(page).toHaveScreenshot("fixture-aktuelles-termine.png", {
+    fullPage: true,
+  });
+});
+
+test("visual: termin-row hover (fixture)", async ({ page }) => {
+  await gotoFixture(page);
+  await expectTailwindApplied(page);
+  const row = page.locator("#termine .item .cursor-pointer").first();
+  await row.hover();
+  // Der Mauszeiger selbst wird nicht mitgerendert; animations: "disabled"
+  // (playwright.config) überspringt die Transition → Endzustand, deterministisch.
+  // group-hover greift, weil .hover() auf der .group-Zeile (cursor-pointer) landet.
+  await expect(row).toHaveScreenshot("termin-row-hover.png");
+});

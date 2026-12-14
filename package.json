@@ -10,7 +10,8 @@
     "test:visual": "npx playwright test",
     "test:visual:update": "podman run --rm -v \"$PWD\":/work:Z -w /work --userns=keep-id mcr.microsoft.com/playwright:v1.66.0-noble npx playwright test --update-snapshots",
     "test:visual:docker": "podman run --rm -v \"$PWD\":/work:Z -w /work --userns=keep-id mcr.microsoft.com/playwright:v1.66.0-noble npx playwright test",
-    "report": "npx playwright show-report"
+    "report": "npx playwright show-report",
+    "build:test": "npm run build:css && hugo --minify --buildDrafts"
   },
   "repository": {
     "type": "git",

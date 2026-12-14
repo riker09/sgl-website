@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{/* Visual-Regression-Fixture: rendert die Sektion "Aktuelles & Termine" mit
+     datumsrelativen Dict-Fixtures statt echter Inhalte — dadurch pixelstabil,
+     egal welche News/Termine gerade existieren. Datumslogik (Heute/Morgen/
+     Übermorgen) läuft gegen die Build-Zeit und ist pro Build deterministisch.
+     Nur in Test-Builds vorhanden: content/pages/visual-fixture.md ist draft
+     und wird nur mit hugo --buildDrafts (npm run build:test) gerendert. */}}
+{{ $today := time.AsTime (time.Format "2006-01-02" now) }}
+{{ $news := slice
+  (dict "Title" "Jahreshauptversammlung: Einladung und Tagesordnung" "RelPermalink" "#" "Date" ($today.AddDate 0 0 -2))
+  (dict "Title" "Sommerschießen der KKV: Rückblick und Ergebnisse" "RelPermalink" "#" "Date" ($today.AddDate 0 0 -9))
+  (dict "Title" "Neue Fitness-Kurse ab Februar – Anmeldung offen" "RelPermalink" "#" "Date" ($today.AddDate 0 0 -16))
+  (dict "Title" "Bericht: Vereinsmeisterschaft im Blasrohrschießen" "RelPermalink" "#" "Date" ($today.AddDate 0 0 -23))
+}}
+{{ $upcoming := slice
+  (dict "Title" "Judo: Gürtelprüfung" "Date" $today "Content" ("<p>Fixtur-Inhalt: Gürtelprüfung ab 17 Uhr in der Sporthalle.</p>" | safeHTML))
+  (dict "Title" "Weihnachtsschießen der KKV" "Date" ($today.AddDate 0 0 1) "Content" ("<p>Fixtur-Inhalt: Start 14 Uhr auf dem Stand.</p>" | safeHTML))
+  (dict "Title" "Vereinsmeisterschaft Luftgewehr" "Date" ($today.AddDate 0 0 2) "Content" ("<p>Fixtur-Inhalt: Anmeldung per E-Mail an die Schriftführung.</p>" | safeHTML))
+  (dict "Title" "Wanderung der Wandergruppe" "Date" ($today.AddDate 0 0 3) "Content" ("<p>Fixtur-Inhalt: Treffpunkt 9 Uhr am Vereinsheim.</p>" | safeHTML))
+  (dict "Title" "Monatstreffen der Dartabteilung" "Date" ($today.AddDate 0 0 30) "Content" ("<p>Fixtur-Inhalt: Spielabend ab 19:30 Uhr.</p>" | safeHTML))
+}}
+{{ $past := slice
+  (dict "Title" "Adventssingen im Dorfgemeinschaftshaus" "Date" ($today.AddDate 0 0 -30))
+  (dict "Title" "Helferfest der beiden Sparten" "Date" ($today.AddDate 0 0 -60))
+}}
+{{ partial "aktuelles-termine.html" (dict "news" $news "upcoming" $upcoming "past" $past) }}
+{{ end }}

@@ -39,8 +39,8 @@ jobs:
       - name: Abhängigkeiten installieren
         run: npm ci
 
-      - name: Build Site
-        run: npm run build
+      - name: Build Site (inkl. Visual-Fixture via --buildDrafts)
+        run: npm run build:test
 
       - name: Visual tests (Vergleich gegen Committete Baselines)
         run: npx playwright test
