@@ -10,6 +10,7 @@ Sport. Schießen. Gemeinsam.
 ## Stack
 
 - [Hugo](https://gohugo.io/) (static site generator)
+- [Tailwind CSS](https://tailwindcss.com/) (lokal gebautes CSS)
 - Custom Go templates & shortcodes
 - Minimal custom CSS/JS
 
@@ -52,15 +53,18 @@ Siehe auch `ANGEBOTE.md` für die vollständige Übersicht.
 
 ```bash
 mise install
+npm ci
+npm run build:css
 hugo server
 ```
 
 Die Seite ist dann unter <http://localhost:1313> erreichbar.
+Bei Änderungen an Tailwind-Klassen parallel `npm run watch:css` ausführen.
 
 ### Build
 
 ```bash
-hugo
+npm run build
 ```
 
 Die Ausgabe landet in `dist/`.
@@ -86,7 +90,8 @@ Jeder Push wird automatisch gegen committete Referenz-Screenshots
 Vor dem ersten Lauf die Seite bauen:
 
 ```bash
-hugo --minify
+npm ci
+npm run build
 ```
 
 ```bash
@@ -98,8 +103,10 @@ npm run report               # HTML-Report mit Diff-Ansicht öffnen
 Wichtig:
 
 - Baselines liegen in `tests/visual/*-snapshots/` und werden **mitgecommitet**.
-- Änderungen an Baselines immer im HTML-Report prüfen (`npm run report`)
-  und zusammen mit der Template-/CSS-Änderung in einem Commit pushen.
+- Baselines bei beabsichtigten Änderungen erneuern, vor dem Commit
+  mit den bisherigen Bildern vergleichen und manuell freigeben.
+- Fehlende Stylesheets oder nicht angewendete Tailwind-Utilities lassen
+  die visuellen Tests auch beim Erneuern der Baselines fehlschlagen.
 - Baselines nur im Podman-Image bzw. CI erzeugen — nie nativ am Host
   (Schrift-/AA-Unterschiede würden sonst in CI fälschlich rot schlagen).
 - Bei einem Playwright-Image-Upgrade: Tag in `package.json` (Scripts) und

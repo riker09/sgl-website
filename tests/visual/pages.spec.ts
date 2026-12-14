@@ -51,6 +51,20 @@ async function scrollThrough(page: Page) {
 for (const [path, name] of PAGES) {
   test(`visual: ${name}`, async ({ page }) => {
     await page.goto(`${BASE}${path}`, { waitUntil: "networkidle" });
+    for (const href of ["/css/tailwind.generated.css", "/css/main.css"]) {
+      const stylesheet = page.locator(`link[rel="stylesheet"][href="${href}"]`);
+      await expect(stylesheet, `Stylesheet ${href} is present`).toHaveCount(1);
+      await expect.poll(
+        () => stylesheet.evaluate((link) =>
+          link instanceof HTMLLinkElement && link.sheet !== null && link.sheet.cssRules.length > 0
+        ),
+        { message: `Stylesheet ${href} is loaded`, timeout: 3000 },
+      ).toBe(true);
+    }
+    await expect(page.locator("nav").first(), "Tailwind utilities are applied")
+      .toHaveCSS("display", "flex", { timeout: 3000 });
+    await expect(page.locator("#mobile-menu"), "Tailwind visibility is applied")
+      .toHaveCSS("display", "none", { timeout: 3000 });
     await scrollThrough(page);
     await expect(page).toHaveScreenshot(`${name}.png`, {
       fullPage: true,

@@ -8,7 +8,11 @@ on:
       - 'layouts/**'
       - 'assets/**'
       - 'static/**'
+      - 'tests/**'
       - 'hugo.yaml'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'playwright.config.ts'
       - '.github/workflows/deploy.yaml'
   repository_dispatch:
     types: [directus-update]
@@ -36,7 +40,7 @@ jobs:
         run: npm ci
 
       - name: Build Site
-        run: hugo --minify
+        run: npm run build
 
       - name: Visual tests (Vergleich gegen Committete Baselines)
         run: npx playwright test
@@ -61,8 +65,11 @@ jobs:
         with:
           hugo-version: '0.172.2' # angeglichen an lokale Version (visual job)
 
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
       - name: Build Site
-        run: hugo --minify
+        run: npm run build
 
       - name: Dateien per FTP hochladen
         uses: milanmk/actions-file-deployer@1.18
