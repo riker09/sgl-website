@@ -16,7 +16,6 @@ Julia Thiel (Stellvertretende/r Vorsitzende/r)
 
 ## Kontakt
 
-Telefon: [Telefonnummer des Vereins oder des 1. Vorsitzenden]  
 E-Mail: info@sg-lagesbuettel.de  
 Alternative E-Mail: vorstand@sg-lagesbuettel.de
 
@@ -24,9 +23,7 @@ Alternative E-Mail: vorstand@sg-lagesbuettel.de
 
 Eintragung im Vereinsregister.  
 Registergericht: Amtsgericht Hildesheim  
-Registernummer: VR [Bitte die exakte VR-Nummer eintragen, z. B. VR 123456]  
-Umsatzsteuer-ID (falls vorhanden)  
-Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:[Bitte USt-IdNr. eintragen, falls der Verein eine besitzt – ansonsten diesen Punkt komplett löschen]
+Registernummer: VR 100644
 
 ## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
 
