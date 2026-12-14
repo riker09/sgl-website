@@ -20,7 +20,7 @@ title: 'Hallenbelegungsplan'
 
 16:00 - 17:30 Uhr Eltern-Kind-Turnen bis 3 Jahre
 
-18:00 - 19:30 Uhr Bogenschießen der *Sparte KKV* (Treffpunkt im Aufenthaltsraum vor dem Schießstand)
+18:00 - 19:30 Uhr Bogenschießen der *Sparte KKV* (Freies Training ohne Übungsleiter, Treffpunkt im Aufenthaltsraum vor dem Schießstand)
 
 19:45 – 20:30 Uhr Fitnessboxen, ab 10 Jahre
 
@@ -37,7 +37,7 @@ title: 'Hallenbelegungsplan'
 
 18:30 - 19:30 Uhr Tischtennis Erwachsene
 
-20:00 - 22:00 Uhr Reserviert für Punktspiele Tischtennis 
+20:00 - 22:00 Uhr Reserviert für Punktspiele Tischtennis
 
 ## Donnerstag
 15:00 - 16:00 Uhr Judo Kinder, 6-12 Jahre
@@ -57,7 +57,7 @@ title: 'Hallenbelegungsplan'
 
 18:15 - 21:00 Uhr Tischtennis Erwachsene
 
-20:00 - 22:00 Uhr Reserviert für Punktspiele Tischtennis 
+20:00 - 22:00 Uhr Reserviert für Punktspiele Tischtennis
 
 ## Samstag
 18:30 - 21:30 Uhr Jeden geraden Monat der 2te Samstag Jugendtreffen 10-16 Jahre
