@@ -2,6 +2,9 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "tests/visual",
+  // CI defaults to "dot" (no HTML report) → set explicitly so failed runs
+  // always produce playwright-report/ (+ diffs in test-results/).
+  reporter: [["list"], ["html", { open: "never" }]],
   // Baselines live next to the spec; committed to git.
   // → tests/visual/pages.spec.ts-snapshots/desktop-home.png
   snapshotPathTemplate: "{testDir}/{testFileName}-snapshots/{projectName}-{arg}{ext}",

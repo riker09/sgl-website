@@ -4,7 +4,7 @@ const BASE = process.env.BASE_URL ?? "http://127.0.0.1:4173";
 
 /** Visual regression against committed baselines — for pages with *stable*
  *  content only. News (content/aktuelles) changes constantly and is covered
- *  functionally by smoke.spec.ts instead; same rationale as the masked
+ *  functionally by smoke.spec.ts instead; same rationale as the omitted
  *  section on the home page below.
  *  content/sport, /kkv, /spiele, /termin are front-matter data sources for
  *  home panels/rows; their auto-generated standalone pages are orphans
@@ -20,13 +20,6 @@ const PAGES: Array<[string, string]> = [
   ["/hallenbelegungsplan.html", "hallenbelegungsplan"],
   ["/sportverbund-schwuelper.html", "sportverbund-schwuelper"],
 ];
-
-/** Regions whose *content* changes over time (Termine status, news)
- *  must not fail pixel comparison — layout around them still is checked. */
-function masksFor(page: Page, url: string) {
-  if (url === "/") return [page.locator("section#aktuelles")];
-  return [];
-}
 
 /** fullPage capture doesn't reliably trigger native lazy loading below the
  *  viewport → scroll through the page first so every image is loaded, then
@@ -65,10 +58,11 @@ for (const [path, name] of PAGES) {
       .toHaveCSS("display", "flex", { timeout: 3000 });
     await expect(page.locator("#mobile-menu"), "Tailwind visibility is applied")
       .toHaveCSS("display", "none", { timeout: 3000 });
+    if (path === "/")
+      await page.addStyleTag({ content: "section#aktuelles { display: none !important; }" });
     await scrollThrough(page);
     await expect(page).toHaveScreenshot(`${name}.png`, {
       fullPage: true,
-      mask: masksFor(page, path),
     });
   });
 }

@@ -107,13 +107,16 @@ Wichtig:
   mit den bisherigen Bildern vergleichen und manuell freigeben.
 - Fehlende Stylesheets oder nicht angewendete Tailwind-Utilities lassen
   die visuellen Tests auch beim Erneuern der Baselines fehlschlagen.
+- Bei einem fehlgeschlagenen GitHub-Actions-Lauf enthält das Artefakt
+  `playwright-report` den HTML-Bericht und die Screenshot-Vergleiche.
 - Baselines nur im Podman-Image bzw. CI erzeugen — nie nativ am Host
   (Schrift-/AA-Unterschiede würden sonst in CI fälschlich rot schlagen).
 - Bei einem Playwright-Image-Upgrade: Tag in `package.json` (Scripts) und
   `.github/workflows/deploy.yaml` gemeinsam anpassen, dann alle Baselines
   mit `--update-snapshots` neu erzeugen und separat committen.
-- Dynamische Inhalte (Aktuelles/Termine auf der Startseite) sind per
-  `mask` ausgenommen — Layout drumherum wird trotzdem geprüft.
+- Dynamische Inhalte (Aktuelles/Termine auf der Startseite) werden für
+  den Screenshot ausgeblendet, damit ihre Höhe den Vergleich nicht verschiebt.
+  Der Rest der Startseite wird weiterhin visuell geprüft.
 
 ## Deployment
 
