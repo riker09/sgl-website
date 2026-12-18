@@ -117,8 +117,10 @@ Wichtig:
 - Dynamische Inhalte (Aktuelles/Termine auf der Startseite) werden für
   den Screenshot ausgeblendet, damit ihre Höhe den Vergleich nicht verschiebt.
   Die Sektion selbst wird stattdessen über die Fixture-Seite geprüft:
-  `/visual-fixture.html` rendert News & Termine mit datumsrelativen
-  Fixtures (Heute/Morgen/Übermorgen, Hover-Zustand) — `draft: true`,
+  `/visual-fixture.html` rendert News & Termine mit Fixtures relativ zum
+  festen Referenzdatum **14.12.2026** (Heute/Morgen/Übermorgen, Hover-Zustand).
+  Fixture-Daten und Datumslabels nutzen dasselbe Datum, damit tägliche
+  Rebuilds die Screenshots nicht verändern — `draft: true`,
   nur im Test-Build (`npm run build:test`), nie auf Produktion.
 
 ## Deployment

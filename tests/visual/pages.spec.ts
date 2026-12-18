@@ -10,8 +10,8 @@ const BASE = process.env.BASE_URL ?? "http://127.0.0.1:4173";
  *  home panels/rows; their auto-generated standalone pages are orphans
  *  (empty h1 + chrome) → not tested.
  *  Die Sektion selbst (News + Termine) wird separat gegen die Fixture-Seite
- *  getestet (siehe unten) — dort liefern datumsrelative Dict-Fixtures
- *  deterministisches Rendering ohne Content-Abhängigkeit. */
+ *  getestet (siehe unten) — dort liefern Dict-Fixtures mit festem Referenzdatum
+ *  deterministisches Rendering ohne Content- oder Build-Zeit-Abhängigkeit. */
 const PAGES: Array<[string, string]> = [
   ["/", "home"],
   ["/impressum.html", "impressum"],
@@ -90,6 +90,19 @@ for (const [path, name] of PAGES) {
 test("visual: fixture aktuelles & termine", async ({ page }) => {
   await gotoFixture(page);
   await expectTailwindApplied(page);
+  await expect(page.locator("#aktuelles a > span.shrink-0")).toHaveText([
+    "Sa. 12.12.26",
+    "Sa. 05.12.26",
+    "Sa. 28.11.26",
+    "Sa. 21.11.26",
+  ]);
+  await expect(page.locator("#termine .item .shrink-0")).toHaveText([
+    "Heute",
+    "Morgen",
+    "Übermorgen",
+    "Do. 17.12.26",
+    "Mi. 13.01.27",
+  ]);
   await scrollThrough(page);
   await expect(page).toHaveScreenshot("fixture-aktuelles-termine.png", {
     fullPage: true,

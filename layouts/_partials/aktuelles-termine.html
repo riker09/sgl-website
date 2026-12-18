@@ -3,6 +3,7 @@
        .news     – neueste Beiträge, sortiert absteigend, limitiert
        .upcoming – kommende Termine, sortiert aufsteigend
        .past     – vergangene Termine, sortiert absteigend, limitiert
+       .today    – optionales Referenzdatum für die Visual-Fixture
      Die Elemente müssen seitenähnlich sein (.Title/.RelPermalink/.Date/.Content),
      damit die Fixture-Seite Dict-Fixtures statt echter Pages übergeben kann. */}}
 {{ $dayShort := slice "So." "Mo." "Di." "Mi." "Do." "Fr." "Sa." }}
@@ -23,6 +24,7 @@
     <div id="termine">
       <h2 class="text-3xl font-black uppercase">Termine</h2>
       {{ $today := time.AsTime (time.Format "2006-01-02" now) }}
+      {{ with .today }}{{ $today = . }}{{ end }}
       {{ $todayStr := $today | time.Format "2006-01-02" }}
       {{ $tomorrow := $today.AddDate 0 0 1 | time.Format "2006-01-02" }}
       {{ $dayafter := $today.AddDate 0 0 2 | time.Format "2006-01-02" }}
