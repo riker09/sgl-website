@@ -103,6 +103,21 @@ test("visual: fixture aktuelles & termine", async ({ page }) => {
     "Do. 17.12.26",
     "Mi. 13.01.27",
   ]);
+  await expect(page.getByRole("heading", { name: "Zuletzt stattgefunden" })).toBeVisible();
+  await expect(page.locator("#termine details")).toHaveCount(0);
+  const pastDates = page.locator("#vergangene-termine .shrink-0");
+  await expect(pastDates).toHaveText([
+    "Gestern",
+    "Vorgestern",
+    "Sa. 14.11.26",
+  ]);
+  const upcomingDateRight = await page.locator("#termine .item .shrink-0").first()
+    .evaluate((element) => element.getBoundingClientRect().right);
+  for (const date of await pastDates.all()) {
+    await expect(date).toBeVisible();
+    expect(await date.evaluate((element) => element.getBoundingClientRect().right))
+      .toBeCloseTo(upcomingDateRight, 0);
+  }
   await scrollThrough(page);
   await expect(page).toHaveScreenshot("fixture-aktuelles-termine.png", {
     fullPage: true,

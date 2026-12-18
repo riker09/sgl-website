@@ -2,7 +2,7 @@
 {{/* Visual-Regression-Fixture: rendert die Sektion "Aktuelles & Termine" mit
      Dict-Fixtures relativ zu einem festen Referenzdatum statt echter Inhalte —
      dadurch pixelstabil, unabhängig von Build-Zeit und echten News/Terminen.
-     Datumslogik (Heute/Morgen/Übermorgen) nutzt dasselbe Referenzdatum.
+     Datumslogik (Heute/Morgen/Übermorgen/Gestern/Vorgestern) nutzt dasselbe Referenzdatum.
      Nur in Test-Builds vorhanden: content/pages/visual-fixture.md ist draft
      und wird nur mit hugo --buildDrafts (npm run build:test) gerendert. */}}
 {{ $today := time.AsTime "2026-12-14" }}
@@ -20,8 +20,9 @@
   (dict "Title" "Monatstreffen der Dartabteilung" "Date" ($today.AddDate 0 0 30) "Content" ("<p>Fixtur-Inhalt: Spielabend ab 19:30 Uhr.</p>" | safeHTML))
 }}
 {{ $past := slice
-  (dict "Title" "Adventssingen im Dorfgemeinschaftshaus" "Date" ($today.AddDate 0 0 -30))
-  (dict "Title" "Helferfest der beiden Sparten" "Date" ($today.AddDate 0 0 -60))
+  (dict "Title" "Adventssingen im Dorfgemeinschaftshaus" "Date" ($today.AddDate 0 0 -1))
+  (dict "Title" "Helferfest der beiden Sparten" "Date" ($today.AddDate 0 0 -2))
+  (dict "Title" "Herbstwanderung der Wandergruppe" "Date" ($today.AddDate 0 0 -30))
 }}
 {{ partial "aktuelles-termine.html" (dict "news" $news "upcoming" $upcoming "past" $past "today" $today) }}
 {{ end }}

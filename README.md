@@ -116,9 +116,12 @@ Wichtig:
   mit `--update-snapshots` neu erzeugen und separat committen.
 - Dynamische Inhalte (Aktuelles/Termine auf der Startseite) werden für
   den Screenshot ausgeblendet, damit ihre Höhe den Vergleich nicht verschiebt.
+  Vergangene Termine sind unter „Zuletzt stattgefunden“ immer sichtbar;
+  die letzten beiden Tage werden als „Gestern“ und „Vorgestern“ angezeigt.
   Die Sektion selbst wird stattdessen über die Fixture-Seite geprüft:
   `/visual-fixture.html` rendert News & Termine mit Fixtures relativ zum
-  festen Referenzdatum **14.12.2026** (Heute/Morgen/Übermorgen, Hover-Zustand).
+  festen Referenzdatum **14.12.2026** (Heute/Morgen/Übermorgen,
+  Gestern/Vorgestern, ältere Termine und Hover-Zustand).
   Fixture-Daten und Datumslabels nutzen dasselbe Datum, damit tägliche
   Rebuilds die Screenshots nicht verändern — `draft: true`,
   nur im Test-Build (`npm run build:test`), nie auf Produktion.
