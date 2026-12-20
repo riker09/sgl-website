@@ -56,3 +56,29 @@ This repository contains a Hugo-based website for SG Lagesbüttel, a joint sport
 - Content management for shooting sports activities
 - Club information and organizational details
 - Privacy policy and legal information
+
+## Conventional Commits
+
+This project uses [conventional commits](https://www.conventionalcommits.org/) for commit messages. Please follow this format when making commits:
+
+```
+<type>[optional scope]: <description>
+
+[optional body]
+
+[optional footer(s)]
+```
+
+Examples:
+- `fix: correct video spacing in Judo article`
+- `docs: update AGENTS.md with conventional commit guidelines`
+- `style: improve whitespace around video elements`
+
+Types:
+- `feat`: A new feature
+- `fix`: A bug fix
+- `docs`: Documentation only changes
+- `style`: Changes that do not affect the meaning of the code
+- `refactor`: A code change that neither fixes a bug nor adds a feature
+- `test`: Adding missing tests or correcting existing tests
+- `chore`: Changes to the build process or auxiliary tools and libraries
