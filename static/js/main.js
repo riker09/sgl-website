@@ -82,3 +82,23 @@ dialogShowBtn.forEach((btn) => {
     });
   }
 });
+
+// Function to open image in modal
+function openImageModal(imageUrl, title) {
+  // Create an image element for the modal
+  const imgElement = document.createElement('img');
+  imgElement.src = imageUrl;
+  imgElement.alt = title;
+  imgElement.className = 'w-full h-auto max-h-[80vh] object-contain';
+  
+  // Set the modal content
+  dialog.querySelector('.dialog-title').textContent = title;
+  dialog.querySelector('.dialog-content').innerHTML = '';
+  dialog.querySelector('.dialog-content').appendChild(imgElement);
+  
+  // Show the modal
+  dialog.showModal();
+}
+
+// Make sure the function is available globally for inline onclick handlers
+window.openImageModal = openImageModal;

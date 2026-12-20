@@ -1,0 +1,9 @@
+/* Modal image styling */
+dialog img {
+  @apply w-full h-auto max-h-[80vh] object-contain;
+}
+
+/* Close button styling for modal */
+dialog .modal-close-btn {
+  @apply absolute top-4 right-4 text-gray-400 hover:text-gray-600 focus:outline-none;
+}

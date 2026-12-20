@@ -88,7 +88,7 @@
                 {{ range .photos }}
                 {{ $photo := resources.Get (printf "images/sport/%s" .) }}
                 {{ if $photo }}
-                  <img src="{{ $photo.RelPermalink }}" alt="" class="h-24 w-32 object-cover rounded-lg" loading="lazy" />
+                  <img src="{{ $photo.RelPermalink }}" alt="" class="h-24 w-32 object-cover rounded-lg cursor-pointer" loading="lazy" onclick="openImageModal('{{ $photo.RelPermalink }}', 'Bild')" />
                 {{ else }}
                   <div class="h-24 w-32 bg-stone-200 flex items-center justify-center">
                     <span class="text-stone-500 text-xs">Foto nicht gefunden</span>
@@ -170,7 +170,7 @@
                 {{ range .photos }}
                 {{ $photo := resources.Get (printf "images/kkv/%s" .) }}
                 {{ if $photo }}
-                  <img src="{{ $photo.RelPermalink }}" alt="" class="h-24 w-32 object-cover rounded-lg" loading="lazy" />
+                  <img src="{{ $photo.RelPermalink }}" alt="" class="h-24 w-32 object-cover rounded-lg cursor-pointer" loading="lazy" onclick="openImageModal('{{ $photo.RelPermalink }}', 'Bild')" />
                 {{ else }}
                   <div class="h-24 w-32 bg-stone-200 flex items-center justify-center">
                     <span class="text-stone-500 text-xs">Foto nicht gefunden</span>
