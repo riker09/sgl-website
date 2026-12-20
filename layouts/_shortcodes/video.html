@@ -1,0 +1,15 @@
+{{/*
+  Video shortcode. Usage: {{< video src="videos/judo/example.mp4" >}}
+  Resolves `src` against /assets (like the image render hook),
+  publishes and renders it. Plays muted, in a loop and inline —
+  muted is required by browsers for autoplay, playsinline prevents
+  fullscreen takeover on iOS.
+*/}}
+{{ $src := .Get "src" }}
+{{ with resources.Get $src }}
+<video class="mx-auto w-auto max-h-[70vh] rounded-xl shadow-lg my-6" autoplay loop muted playsinline preload="metadata">
+  <source src="{{ .RelPermalink }}" type="{{ .MediaType.Type }}" />
+</video>
+{{ else }}
+<div class="my-6 rounded-xl bg-stone-200 p-5 text-center text-sm text-stone-500">Video nicht gefunden: {{ $src }}</div>
+{{ end }}
