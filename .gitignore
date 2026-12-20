@@ -4,3 +4,5 @@ assets/css/tailwind.generated.css
 node_modules
 test-results
 playwright-report
+.env*
+temp/

@@ -4,3 +4,6 @@ npm = "12"
 # Angeglichen an CI (.github/workflows/deploy.yaml) — Version-Drift kann
 # Markup ändern und die Visual-Regression-Baselines falsch brechen.
 hugo-extended = "0.172.2"
+
+[env]
+_.file = ".env"
