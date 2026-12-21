@@ -3,7 +3,21 @@
     {{ $p := trim . " \t" }}
     {{ if $p }}
       {{ with resources.Get $p }}
-        <img src="{{ .RelPermalink }}" alt="" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-xl cursor-pointer" data-modal-src="{{ .RelPermalink }}" />
+        {{/* Aktuelles galleries only: WebP thumbs (fit within 640x480) and
+             modal images (fit within 1600x2400), matching the image render
+             hook. Other sections keep serving the original files. */}}
+        {{ $thumb := "" }}
+        {{ $modal := "" }}
+        {{ if eq $.Page.Section "aktuelles" }}
+          {{ $thumbRes := .Process "fit 640x480 webp q75" }}
+          {{ $thumb = $thumbRes.RelPermalink }}
+          {{ $modalRes := .Process "fit 1600x2400 webp q80" }}
+          {{ $modal = $modalRes.RelPermalink }}
+        {{ else }}
+          {{ $thumb = .RelPermalink }}
+          {{ $modal = .RelPermalink }}
+        {{ end }}
+        <img src="{{ $thumb }}" alt="" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-xl cursor-pointer" data-modal-src="{{ $modal }}" />
       {{ else }}
         <div class="h-48 bg-stone-200 rounded-xl flex items-center justify-center"><span class="text-stone-500 text-xs">Bild nicht gefunden: {{ $p }}</span></div>
       {{ end }}

@@ -28,9 +28,9 @@ jobs:
       - name: Code auschecken
         uses: actions/checkout@v6
 
-      - name: Setup Hugo (muss zur lokal genutzten Version passen!)
+      - name: Setup Hugo (extended — nötig für Bildverarbeitung; Version muss zur lokal genutzten passen!)
         run: |
-          curl -fsSL https://github.com/gohugoio/hugo/releases/download/v0.172.2/hugo_0.172.2_linux-amd64.tar.gz | tar xz hugo
+          curl -fsSL https://github.com/gohugoio/hugo/releases/download/v0.172.2/hugo_extended_0.172.2_linux-amd64.tar.gz | tar xz hugo
           mv hugo /usr/local/bin/hugo
           hugo version
 

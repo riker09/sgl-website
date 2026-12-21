@@ -49,10 +49,13 @@ there is one:
 
 Markdown references use the asset path
 (`![alt](images/aktuelles/2025/2025-11-22-drk-40-jahre.jpg)`); the image
-render hook resolves it against `assets/`. Keeping aktuelles images in the
-assets tree (rather than next to the posts) makes Hugo's image processing
-(`.Resize`, WebP/AVIF transcoding) available for them. Post URLs are
-unaffected by the year folders (`permalinks` in `hugo.yaml`).
+render hook resolves it against `assets/` and optimizes aktuelles images
+at build time: WebP (q80), downscaled to fit within 1600x2400, never
+upscaled. The gallery shortcode serves 640x480 (q75) thumbs plus a
+1600x2400 (q80) modal image. Other sections keep their original files
+(visual regression baselines). Keeping aktuelles images in the assets
+tree is what makes this processing available. Post URLs are unaffected
+by the year folders (`permalinks` in `hugo.yaml`).
 
 ### Layouts
 - `layouts/`: Hugo templates and partials

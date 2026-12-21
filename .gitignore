@@ -1,6 +1,7 @@
 dist
 assets/css/tailwind.generated.css
 .hugo_build.lock
+resources/
 node_modules
 test-results
 playwright-report

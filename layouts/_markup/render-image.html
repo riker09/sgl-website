@@ -3,6 +3,10 @@
   Resolves `src` against /assets (e.g. `images/kkv/blasrohr1.jpg`),
   publishes and renders it. Falls back to the raw src for anything
   that is not an asset (external URLs, static/ files).
+  Aktuelles photos are optimized at build time via Hugo's image
+  processing: WebP (q80), downscaled to fit within 1600x2400 and never
+  upscaled. Other sections keep their original images (visual
+  regression baselines).
 */}}
 {{ $src := .Destination }}
 {{ $alt := .PlainText }}
@@ -11,7 +15,14 @@
   {{ $img = resources.Get $src }}
 {{ end }}
 {{ if $img }}
-  <img src="{{ $img.RelPermalink }}" alt="{{ $alt }}" loading="lazy" decoding="async" />
+  {{ $out := $img }}
+  {{ if eq .Page.Section "aktuelles" }}
+    {{ $st := $img.MediaType.SubType }}
+    {{ if or (eq $st "jpg") (eq $st "jpeg") (eq $st "png") (eq $st "webp") }}
+      {{ $out = $img.Process "fit 1600x2400 webp q80" }}
+    {{ end }}
+  {{ end }}
+  <img src="{{ $out.RelPermalink }}" alt="{{ $alt }}" loading="lazy" decoding="async" />
 {{ else }}
   <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy" decoding="async" />
 {{ end }}
