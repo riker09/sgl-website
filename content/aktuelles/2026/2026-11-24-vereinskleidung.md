@@ -16,4 +16,4 @@ Im Angebot waren diese Teile:
 
 Anprobieren und bestellen konntet ihr jeden Dienstag und Freitag ab 17 Uhr bei unseren Schützen – der Bestellzeitraum lief vom 24.11. bis zum 08.12.2026.
 
-![Vereinskleidung der SG Lagesbüttel](images/aktuelles/vereinskleidung.jpg)
+![Vereinskleidung der SG Lagesbüttel](images/aktuelles/2026/2026-11-24-vereinskleidung.jpg)

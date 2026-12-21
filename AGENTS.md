@@ -29,9 +29,30 @@ This repository contains a Hugo-based website for SG Lagesbüttel, a joint sport
 ## File Organization
 
 ### Content Files
+- `content/aktuelles/`: News posts, organized in year folders (see "Aktuelles Posts" below)
 - `content/kkv/`: KKV (Kleinkaliberverein) specific shooting sports content
 - `content/pages/`: General pages and information
 - `content/sport/`: Sports-related content
+
+### Aktuelles Posts
+
+Posts live in year folders: `content/aktuelles/<year>/<YYYY-MM-DD-slug>.md`
+(create with `hugo new aktuelles/<year>/<YYYY-MM-DD-slug>.md`; the archetype
+fills in title/slug). Images live in the assets tree, mirroring the post's
+year folder, named after the post and keeping a descriptive suffix when
+there is one:
+
+- `content/aktuelles/2025/2025-11-22-drk-40-jahre.md` →
+  `assets/images/aktuelles/2025/2025-11-22-drk-40-jahre.jpg`
+- `content/aktuelles/2026/2026-12-18-jugendweihnachtsfeier-2026.md` →
+  `...-schwarzlicht.jpg`, `...-pizza.jpg`, `...-tanzgruppe.jpg`
+
+Markdown references use the asset path
+(`![alt](images/aktuelles/2025/2025-11-22-drk-40-jahre.jpg)`); the image
+render hook resolves it against `assets/`. Keeping aktuelles images in the
+assets tree (rather than next to the posts) makes Hugo's image processing
+(`.Resize`, WebP/AVIF transcoding) available for them. Post URLs are
+unaffected by the year folders (`permalinks` in `hugo.yaml`).
 
 ### Layouts
 - `layouts/`: Hugo templates and partials
@@ -54,7 +75,7 @@ Extracts `.eml` files (press reports, staged in `.temp/`, gitignored) and writes
 - `<stem>/<stem>.md` — the text body as Markdown (UTF-8); HTML-only emails are converted to Markdown (headings, bold/italic, links, lists, images with http(s) URLs)
 - `<stem>/` — attachments, using their original filenames (duplicate names get `-2`, `-3`, ... suffixes)
 
-Re-running overwrites previous output. Turning an email into an `aktuelles` post (markdown in `content/aktuelles/`, images in `static/images/aktuelles/`) remains a separate, manual step.
+Re-running overwrites previous output. Turning an email into an `aktuelles` post (markdown in `content/aktuelles/<year>/`, images in `assets/images/aktuelles/<year>/`, see "Aktuelles Posts" above) remains a separate, manual step.
 
 - Run: `mise run extract-email -- .temp/REPORT.eml` (or directly: `python3 scripts/extract_email.py [--json] FILE.eml ...`)
 - Inputs: one or more `.eml` paths, globs, or a directory containing `*.eml` files

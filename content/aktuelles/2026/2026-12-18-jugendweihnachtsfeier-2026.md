@@ -7,7 +7,7 @@ title: 'Jugendweihnachtsfeier 2026'
 *Spiel, Spaß und leuchtende Farben bei der Jugendweihnachtsfeier der SG
 Lagesbüttel*
 
-![Kinder tanzen mit Knicklichtern unter der Schwarzlichtanlage](images/aktuelles/jugendweihnachtsfeier-2026-schwarzlicht.jpg)
+![Kinder tanzen mit Knicklichtern unter der Schwarzlichtanlage](images/aktuelles/2026/2026-12-18-jugendweihnachtsfeier-2026-schwarzlicht.jpg)
 
 Eine Weihnachtsfeier der etwas anderen Art erlebten über 40 Kinder und
 Jugendliche im Alter von drei bis 18 Jahren bei der diesjährigen
@@ -35,8 +35,8 @@ Ein gelungener Nachmittag voller Bewegung, Freude und Gemeinschaft bildete
 einen schönen Jahresabschluss für den Vereinsnachwuchs.
 
 {{< gallery >}}
-images/aktuelles/jugendweihnachtsfeier-2026-pizza.jpg
-images/aktuelles/jugendweihnachtsfeier-2026-tanzgruppe.jpg
+images/aktuelles/2026/2026-12-18-jugendweihnachtsfeier-2026-pizza.jpg
+images/aktuelles/2026/2026-12-18-jugendweihnachtsfeier-2026-tanzgruppe.jpg
 {{< /gallery >}}
 
 Die SG Lagesbüttel wünscht allen Mitgliedern, Familien sowie Leserinnen und
