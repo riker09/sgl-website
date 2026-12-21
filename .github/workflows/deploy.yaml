@@ -14,10 +14,8 @@ on:
       - 'package-lock.json'
       - 'playwright.config.ts'
       - '.github/workflows/deploy.yaml'
-  repository_dispatch:
-    types: [directus-update]
   schedule:
-    - cron: '0 4 * * *'  # tägl. Rebuild – verschiebt "kommend/vergangen" bei den Terminen
+    - cron: '49 1 * * *'  # tägl. Rebuild – verschiebt "kommend/vergangen" bei den Terminen
   workflow_dispatch: # Ermöglicht manuellen Start über die GitHub-Oberfläche
 
 jobs:
