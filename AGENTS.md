@@ -45,6 +45,22 @@ This repository contains a Hugo-based website for SG Lagesbüttel, a joint sport
 - `assets/`: Static assets like CSS, JavaScript, and images
 - `static/`: Static files that are copied directly to the public directory
 
+## Helper Scripts
+
+### Email extraction (`scripts/extract_email.py`)
+
+Extracts `.eml` files (press reports, staged in `.temp/`, gitignored) and writes the content into a folder named after the email, next to the source file:
+
+- `<stem>/<stem>.md` — the text body as Markdown (UTF-8); HTML-only emails are converted to Markdown (headings, bold/italic, links, lists, images with http(s) URLs)
+- `<stem>/` — attachments, using their original filenames (duplicate names get `-2`, `-3`, ... suffixes)
+
+Re-running overwrites previous output. Turning an email into an `aktuelles` post (markdown in `content/aktuelles/`, images in `static/images/aktuelles/`) remains a separate, manual step.
+
+- Run: `mise run extract-email -- .temp/REPORT.eml` (or directly: `python3 scripts/extract_email.py [--json] FILE.eml ...`)
+- Inputs: one or more `.eml` paths, globs, or a directory containing `*.eml` files
+- `--json`: prints a JSON summary (paths + metadata) to stdout; files are still written
+- Tests (stdlib only, synthetic emails): `python3 scripts/tests/test_extract_email.py`
+
 ## Hugo Configuration
 - `hugo.yaml`: Hugo configuration file
 - `.gitignore`: Git ignore rules

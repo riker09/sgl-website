@@ -7,3 +7,7 @@ hugo-extended = "0.172.2"
 
 [env]
 _.file = ".env"
+
+[tasks.extract-email]
+description = "Extract .eml content to Markdown + attachments in a folder next to each email"
+run = "python3 scripts/extract_email.py"
