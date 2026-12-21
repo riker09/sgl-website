@@ -3,7 +3,7 @@
     {{ $p := trim . " \t" }}
     {{ if $p }}
       {{ with resources.Get $p }}
-        <img src="{{ .RelPermalink }}" alt="" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-xl" />
+        <img src="{{ .RelPermalink }}" alt="" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-xl cursor-pointer" data-modal-src="{{ .RelPermalink }}" />
       {{ else }}
         <div class="h-48 bg-stone-200 rounded-xl flex items-center justify-center"><span class="text-stone-500 text-xs">Bild nicht gefunden: {{ $p }}</span></div>
       {{ end }}

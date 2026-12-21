@@ -102,3 +102,10 @@ function openImageModal(imageUrl, title) {
 
 // Make sure the function is available globally for inline onclick handlers
 window.openImageModal = openImageModal;
+
+// Gallery images (anything with data-modal-src): open full size in the modal
+document.addEventListener('click', (event) => {
+  const img = event.target.closest('img[data-modal-src]');
+  if (!img) return;
+  openImageModal(img.dataset.modalSrc, img.dataset.modalTitle || 'Bild');
+});

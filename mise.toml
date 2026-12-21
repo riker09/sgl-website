@@ -11,3 +11,7 @@ _.file = ".env"
 [tasks.extract-email]
 description = "Extract .eml content to Markdown + attachments in a folder next to each email"
 run = "python3 scripts/extract_email.py"
+
+[tasks.serve]
+description = "Hugo dev server: clean dist, build future+drafts, bind 0.0.0.0"
+run = "hugo server --cleanDestinationDir --buildFuture --buildDrafts --bind 0.0.0.0"
