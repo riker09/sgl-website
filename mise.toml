@@ -13,5 +13,15 @@ description = "Extract .eml content to Markdown + attachments in a folder next t
 run = "python3 scripts/extract_email.py"
 
 [tasks.serve]
-description = "Hugo dev server: clean dist, build future+drafts, bind 0.0.0.0"
-run = "hugo server --cleanDestinationDir --buildFuture --buildDrafts --bind 0.0.0.0"
+description = "Dev server: Hugo + Tailwind CSS watch (parallel)"
+depends = ["serve:hugo", "serve:css"]
+
+[tasks."serve:hugo"]
+description = "Hugo dev server: clean dist, build future+drafts, full rebuild on change, bind 0.0.0.0"
+# --disableFastRender: Fast Render aktualisiert die Startseite nicht bei
+# Änderungen an termin-Seiten (build.render = "never") -> veraltete Ausgabe.
+run = "hugo server --cleanDestinationDir --buildFuture --buildDrafts --disableFastRender --bind 0.0.0.0"
+
+[tasks."serve:css"]
+description = "Tailwind CSS watch -> assets/css/tailwind.generated.css"
+run = "npm run watch:css"
