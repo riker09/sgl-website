@@ -2,7 +2,7 @@
 title: "Kampfsport"
 emoji: "🥋"
 teaser: "Ju-Jutsu · Judo"
-image: ""
+image: "kampfsport.jpg"
 weight: 3
 intro: "Kampfsport hört sich vielleicht etwas dramatisch an, jedoch geht es bei unseren Angeboten in den Gruppen Ju-Jutsu und Judo ausschließlich um angemessene Konfliktbewältigung und Verteidigung – und nicht um Angriff."
 contact: ""
@@ -13,6 +13,7 @@ subgroups:
       - "Do 16:30 – 18:00 Uhr (Jugendliche)"
     trainer: "Michael Fiedler & Federik Anspach"
     contact: "jujutsu@sg-lagesbuettel.de"
+    photos: ["jujutsu-1.webp"]
   - title: "Judo, 6–12 Jahre"
     times:
       - "Do 15:00 – 16:00 Uhr"
