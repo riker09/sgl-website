@@ -16,6 +16,7 @@ Julia Thiel (Stellvertretende/r Vorsitzende/r)
 
 ## Kontakt
 
+Telefon: 05303 979100 (Di. 16:00–19:00 Uhr + Fr 15:00–18:00 Uhr)  
 E-Mail: info@sg-lagesbuettel.de  
 Alternative E-Mail: vorstand@sg-lagesbuettel.de
 
