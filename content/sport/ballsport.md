@@ -22,7 +22,7 @@ subgroups:
     times:
       - "Fr 16:15 – 17:00 Uhr"
     trainer: "Julia & Volker Thiel"
-    photos: ["ballsport-kinder-1.jpg", "ballsport-kinder-2.jpg"]
+    photos: ["ballsport-kinder-1.jpg", "ballsport-kinder-2.jpg", "ballsport-kinder-3.jpg", "ballsport-kinder-4.jpg"]
     text: "Angeboten wird alles, was mit dem Ball gespielt werden kann: Basketball, Badminton, Volleyball, Hockey und mehr. Was genau in den Übungsstunden gemacht wird, entscheiden die Teilnehmer jede Woche neu – Hauptsache, es macht allen Spaß."
   - title: "Fußball"
     link: "https://www.fcschwuelper.de/"

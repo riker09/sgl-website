@@ -13,6 +13,7 @@ subgroups:
     trainer: "Eva Maria Stehr"
     contact: "kinder_bis3@sg-lagesbuettel.de"
     text: "Die Teilnahme ist vorher unbedingt per E-Mail anzumelden. Sehr wichtig ist auch die Anwesenheit eines Elternteils an den Übungsstunden."
+    photos: ["eltern-kind-1.jpg", "eltern-kind-2.jpg"]
   - title: "Kinderturnen, 3–8 Jahre"
     times:
       - "Mi 15:30 – 16:15 Uhr (3–5 Jahre)"
