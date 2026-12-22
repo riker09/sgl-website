@@ -32,3 +32,9 @@ Für alle, die zunächst einmal unser 3-maliges kostenloses Schnupperangebot in 
 
 - [⬇️ Schnupperangebot Sparte KKV Nichtmitglieder (PDF)](/downloads/Vorlage-Sparte-KKV-Nichtmitglieder.pdf)
 - [⬇️ Schnupperangebot Sparte SV Nichtmitglieder (PDF)](/downloads/Vorlage-Sparte-SV-Nichtmitglieder.pdf)
+
+## Dorfgemeinschaftshaus
+
+Die aktuellen Gebühren für die Nutzung des Dorfgemeinschaftshauses:
+
+[⬇️ Gebührenordnung DGH (PDF)](/downloads/Gebuehrenordnung-DGH.pdf)

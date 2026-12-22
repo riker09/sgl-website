@@ -51,6 +51,18 @@ h2 {
   hyphens: auto;
 }
 
+/* Headlines should hug the content they introduce: spacing above, not below.
+   Without this, the 1.25rem bottom margin exceeds the ~0.8rem paragraph gap
+   and detaches the headline from its section. */
+.content h2 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.375rem;
+}
+
+.content h2:first-child {
+  margin-top: 0;
+}
+
 h6 {
   font-size: 1.1rem;
   font-weight: 800;

@@ -16,6 +16,12 @@ Die Räumlichkeiten sind für maximal 120 Gäste nutzbar. Geschirr, Gläser, Bes
 
 Der Saal ist komplett neu gestaltet. Eine behindertengerechte WC-Anlage sowie ein Wickelraum stehen ebenso zur Verfügung wie ein behindertengerechter Zugang zum DGH.
 
+## Gebührenordnung
+
+Die aktuellen Gebühren für die Nutzung des Dorfgemeinschaftshauses können hier eingesehen werden:
+
+[⬇️ Gebührenordnung DGH (PDF)](/downloads/Gebuehrenordnung-DGH.pdf)
+
 ![Der neu geschaffene Haupteingang zum DGH mit automatischem Türöffner und behindertengerechter Rampe](images/dgh/IMG_5143.jpeg)
 *Der neu geschaffene Haupteingang zum DGH mit automatischem Türöffner und behindertengerechter Rampe*
 
