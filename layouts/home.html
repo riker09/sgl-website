@@ -84,7 +84,7 @@
               {{ with .trainer }}<p class="text-sm mt-1 text-stone-600"><span class="font-semibold text-stone-900">👤</span> {{ . }}</p>{{ end }}
               {{ with .text }}<p class="text-sm mt-3 text-stone-700">{{ . }}</p>{{ end }}
               {{ if .photos }}
-              <div class="flex gap-2 mt-3">
+              <div class="flex flex-wrap gap-2 mt-3">
                 {{ range .photos }}
                 {{ $photo := resources.Get (printf "images/sport/%s" .) }}
                 {{ if $photo }}
@@ -166,7 +166,7 @@
               {{ with .trainer }}<p class="text-sm mt-1 text-stone-600"><span class="font-semibold text-stone-900">👤</span> {{ . }}</p>{{ end }}
               {{ with .text }}<p class="text-sm mt-3 text-stone-700">{{ . }}</p>{{ end }}
               {{ if .photos }}
-              <div class="flex gap-2 mt-3">
+              <div class="flex flex-wrap gap-2 mt-3">
                 {{ range .photos }}
                 {{ $photo := resources.Get (printf "images/kkv/%s" .) }}
                 {{ if $photo }}

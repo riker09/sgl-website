@@ -2,7 +2,7 @@
 title: "Turnen"
 emoji: "🤸"
 teaser: "Kinder- & Jugendturnen · Rhythmische Bewegungen"
-image: ""
+image: "turnen.jpg"
 weight: 2
 intro: "In der Hauptgruppe Kinder- und Jugendturnen haben wir ein altersgerechtes Angebot für Kinder und Jugendliche bis 14 Jahre. Ein motiviertes Team von Übungsleiter*innen sorgt stets mit neuen Herausforderungen für die notwendige Abwechslung."
 contact: ""
@@ -19,7 +19,7 @@ subgroups:
       - "Mi 16:30 – 17:15 Uhr (6–8 Jahre)"
     trainer: "Sandra Wiechmann, Nadja Jeromin, Melanie Hintze, Volker Thiel"
     contact: "kinderturnen@sg-lagesbuettel.de"
-    photos: ["kinderturnen-1.jpg", "kinderturnen-2.jpg"]
+    photos: ["kinderturnen-1.jpg", "kinderturnen-2.jpg", "kinderturnen-3.jpg", "kinderturnen-4.jpg"]
   - title: "Rhythmische Bewegungen, ab 8 Jahre"
     times:
       - "Fr 15:00 – 16:00 Uhr"
