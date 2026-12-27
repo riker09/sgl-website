@@ -30,7 +30,7 @@
       {{ $dayafter := $today.AddDate 0 0 2 | time.Format "2006-01-02" }}
       {{ $yesterday := $today.AddDate 0 0 -1 | time.Format "2006-01-02" }}
       {{ $daybefore := $today.AddDate 0 0 -2 | time.Format "2006-01-02" }}
-      <div class="mt-6 divide-y divide-stone-200 border-y border-stone-200">
+      <div id="kommende-termine" class="mt-6 divide-y divide-stone-200 border-y border-stone-200">
         {{ if not .upcoming }}<p class="py-3.5 text-stone-500">Aktuell sind keine kommenden Termine geplant.</p>{{ end }}
         {{ range .upcoming }}
           {{ $day := .Date | time.Format "2006-01-02" }}

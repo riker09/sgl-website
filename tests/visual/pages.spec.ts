@@ -96,7 +96,7 @@ test("visual: fixture aktuelles & termine", async ({ page }) => {
     "Sa. 28.11.26",
     "Sa. 21.11.26",
   ]);
-  await expect(page.locator("#termine .item .shrink-0")).toHaveText([
+  await expect(page.locator("#kommende-termine .item .shrink-0")).toHaveText([
     "Heute",
     "Morgen",
     "Übermorgen",
@@ -111,7 +111,7 @@ test("visual: fixture aktuelles & termine", async ({ page }) => {
     "Vorgestern",
     "Sa. 14.11.26",
   ]);
-  const upcomingDateRight = await page.locator("#termine .item .shrink-0").first()
+  const upcomingDateRight = await page.locator("#kommende-termine .item .shrink-0").first()
     .evaluate((element) => element.getBoundingClientRect().right);
   for (const date of await pastDates.all()) {
     await expect(date).toBeVisible();

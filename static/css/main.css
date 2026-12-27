@@ -71,31 +71,33 @@ h2 {
   margin-top: 0;
 }
 
-h3 {
+/* Heading styles for content levels h3–h5 (h1/h2/h6 above are global).
+   Scoped to .content so headings outside rendered content (e.g. the
+   "Zuletzt stattgefunden" heading in the termine partial, which relies on
+   Tailwind preflight's zero margins) keep their existing spacing.
+   Margins come from the .content h2–h6 spacing rules above. */
+.content h3 {
   font-size: 1.25rem;
   font-weight: 800;
   text-transform: uppercase;
-  margin-bottom: 1.25rem;
   word-wrap: break-word;
   overflow-wrap: break-word;
   hyphens: auto;
 }
 
-h4 {
+.content h4 {
   font-size: 1.15rem;
   font-weight: 800;
   text-transform: uppercase;
-  margin-bottom: 1.25rem;
   word-wrap: break-word;
   overflow-wrap: break-word;
   hyphens: auto;
 }
 
-h5 {
+.content h5 {
   font-size: 1.125rem;
   font-weight: 800;
   text-transform: uppercase;
-  margin-bottom: 1.25rem;
   word-wrap: break-word;
   overflow-wrap: break-word;
   hyphens: auto;
