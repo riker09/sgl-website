@@ -84,13 +84,13 @@
               {{ with .trainer }}<p class="text-sm mt-1 text-stone-600"><span class="font-semibold text-stone-900">👤</span> {{ . }}</p>{{ end }}
               {{ with .text }}<p class="text-sm mt-3 text-stone-700">{{ . }}</p>{{ end }}
               {{ if .photos }}
-              <div class="flex flex-wrap gap-2 mt-3">
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 mt-3">
                 {{ range .photos }}
                 {{ $photo := resources.Get (printf "images/sport/%s" .) }}
                 {{ if $photo }}
-                  <img src="{{ $photo.RelPermalink }}" alt="" class="h-24 w-32 object-cover rounded-lg cursor-pointer" loading="lazy" onclick="openImageModal('{{ $photo.RelPermalink }}', 'Bild')" />
+                  <img src="{{ $photo.RelPermalink }}" alt="" class="w-full aspect-[4/3] object-cover rounded-lg cursor-pointer" loading="lazy" onclick="openImageModal('{{ $photo.RelPermalink }}', 'Bild')" />
                 {{ else }}
-                  <div class="h-24 w-32 bg-stone-200 flex items-center justify-center">
+                  <div class="aspect-[4/3] bg-stone-200 flex items-center justify-center">
                     <span class="text-stone-500 text-xs">Foto nicht gefunden</span>
                   </div>
                 {{ end }}
@@ -167,13 +167,13 @@
               {{ with .trainer }}<p class="text-sm mt-1 text-stone-600"><span class="font-semibold text-stone-900">👤</span> {{ . }}</p>{{ end }}
               {{ with .text }}<p class="text-sm mt-3 text-stone-700">{{ . }}</p>{{ end }}
               {{ if .photos }}
-              <div class="flex flex-wrap gap-2 mt-3">
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 mt-3">
                 {{ range .photos }}
                 {{ $photo := resources.Get (printf "images/kkv/%s" .) }}
                 {{ if $photo }}
-                  <img src="{{ $photo.RelPermalink }}" alt="" class="h-24 w-32 object-cover rounded-lg cursor-pointer" loading="lazy" onclick="openImageModal('{{ $photo.RelPermalink }}', 'Bild')" />
+                  <img src="{{ $photo.RelPermalink }}" alt="" class="w-full aspect-[4/3] object-cover rounded-lg cursor-pointer" loading="lazy" onclick="openImageModal('{{ $photo.RelPermalink }}', 'Bild')" />
                 {{ else }}
-                  <div class="h-24 w-32 bg-stone-200 flex items-center justify-center">
+                  <div class="aspect-[4/3] bg-stone-200 flex items-center justify-center">
                     <span class="text-stone-500 text-xs">Foto nicht gefunden</span>
                   </div>
                 {{ end }}

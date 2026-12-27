@@ -14,7 +14,7 @@ subgroups:
       - "Fr 17:15 – 18:15 Uhr (Jugend)"
       - "Fr 18:15 – 21:00 Uhr (Erwachsene)"
       - "Fr 20:00 – 22:00 Uhr reserviert für Punktspiele"
-    trainer: "Volker Thiel & Michel Kulisch, unterstützt durch Lenard Hansen, Jonas Höltge & Johannes Tuchel"
+    trainer: "Volker Thiel & Michael Kulisch, unterstützt durch Lenard Hansen, Jonas Höltge & Johannes Tuchel"
     contact: "tischtennis@sg-lagesbuettel.de"
     photos: ["tischtennis-gruppe.jpg", "tischtennis-2.webp"]
     text: "Die Spieler der SG Lagesbüttel bilden zusammen mit den Spielern des MTV Walle eine Spielgemeinschaft und nehmen mit mehreren Mannschaften in den unterschiedlichsten Klassen und Altersgruppen an Punktspielen teil."
