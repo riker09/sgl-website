@@ -65,9 +65,14 @@
           {{ else if eq $day $daybefore }}
             {{ $label = "Vorgestern" }}
           {{ end }}
-          <div class="flex items-center justify-between gap-4 py-3">
-            <span class="text-stone-500">{{ .Title }}</span>
-            <span class="text-stone-500 text-sm shrink-0">{{ $label }}</span>
+          <div class="item">
+            <div class="flex items-center justify-between gap-4 py-3 cursor-pointer group">
+              <span class="text-stone-500 group-hover:text-brand transition">{{ .Title }}</span>
+              <span class="text-stone-500 text-sm shrink-0">{{ $label }}</span>
+            </div>
+            <div class="hidden text-stone-600 content">
+              {{ .Content }}
+            </div>
           </div>
           {{ end }}
         </div>
