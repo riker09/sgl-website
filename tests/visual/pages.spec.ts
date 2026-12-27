@@ -87,6 +87,25 @@ for (const [path, name] of PAGES) {
   });
 }
 
+/** Expandierter Sport-Card-Panel (Ballsport ist nach Weight die erste Karte
+ *  in #sv). Element-Screenshot des Panels statt fullPage → unabhängig vom
+ *  News-Bestand. Nur eine Karte kann gleichzeitig offen sein (main.js
+ *  schließt die anderen beim Öffnen) → deterministisch. */
+test("visual: home sport card expanded", async ({ page }) => {
+  await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+  await expectTailwindApplied(page);
+  const toggle = page.locator("#sv .sport-card-toggle").first();
+  await toggle.click();
+  const panel = page.locator("#panel-sport-ballsport");
+  await expect(panel).toBeVisible();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  // Lazy-Bilder im Panel laden, damit die Baselines vollständig sind.
+  await scrollThrough(page);
+  await expect(panel).toHaveScreenshot("sport-panel-expanded.png", {
+    animations: "disabled",
+  });
+});
+
 test("visual: fixture aktuelles & termine", async ({ page }) => {
   await gotoFixture(page);
   await expectTailwindApplied(page);
