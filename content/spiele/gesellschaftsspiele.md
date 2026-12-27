@@ -5,7 +5,6 @@ teaser: 'Brett-, Karten- und Würfelspiele · jeden Dienstag'
 image: 'Gesellschaftsspiele.jpg'
 weight: 1
 intro: 'Bei den meisten Gesellschaftsspielen handelt es sich um Brett-, Karten- oder Würfelspiele. So auch bei uns in der SG.'
-contact: 'g-spiele@sg-lagesbuettel.de'
 subgroups:
   - title: 'Kniffeln'
     times:

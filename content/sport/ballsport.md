@@ -5,7 +5,6 @@ teaser: "Tischtennis · Ballsport für Kinder · Fußball"
 image: "tischtennis_klein.jpg"
 weight: 1
 intro: "Die Hauptgruppe Ballsport bietet derzeit mit Tischtennis, Ballsport für Kinder und Fußball (in Kooperation mit dem FC Schwülper) insgesamt drei Angebote."
-contact: "sparte-sv@sg-lagesbuettel.de"
 subgroups:
   - title: "Tischtennis"
     times:
@@ -22,9 +21,11 @@ subgroups:
     times:
       - "Fr 16:15 – 17:00 Uhr"
     trainer: "Julia & Volker Thiel"
+    contact: "sparte-sv@sg-lagesbuettel.de"
     photos: ["ballsport-kinder-1.jpg", "ballsport-kinder-2.jpg", "ballsport-kinder-3.jpg", "ballsport-kinder-4.jpg"]
     text: "Angeboten wird alles, was mit dem Ball gespielt werden kann: Basketball, Badminton, Volleyball, Hockey und mehr. Was genau in den Übungsstunden gemacht wird, entscheiden die Teilnehmer jede Woche neu – Hauptsache, es macht allen Spaß."
   - title: "Fußball"
     link: "https://www.fcschwuelper.de/"
+    contact: "sparte-sv@sg-lagesbuettel.de"
     text: "Die SG Lagesbüttel selbst hat keine Fußballmannschaften. Mitglieder, die Fußball spielen möchten, sind beim FC Schwülper spielberechtigt, werden dort trainiert und entsprechend ihres Alters und ihrer Fähigkeiten in den Mannschaften eingesetzt."
 ---

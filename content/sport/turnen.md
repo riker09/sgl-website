@@ -5,7 +5,6 @@ teaser: "Kinder- & Jugendturnen · Rhythmische Bewegungen"
 image: "turnen.jpg"
 weight: 2
 intro: "In der Hauptgruppe Kinder- und Jugendturnen haben wir ein altersgerechtes Angebot für Kinder und Jugendliche bis 14 Jahre. Ein motiviertes Team von Übungsleiter*innen sorgt stets mit neuen Herausforderungen für die notwendige Abwechslung."
-contact: ""
 subgroups:
   - title: "Eltern-Kind-Turnen, bis 3 Jahre"
     times:

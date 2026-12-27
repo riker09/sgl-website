@@ -5,7 +5,6 @@ teaser: "Ju-Jutsu · Judo"
 image: "kampfsport.jpg"
 weight: 3
 intro: "Kampfsport hört sich vielleicht etwas dramatisch an, jedoch geht es bei unseren Angeboten in den Gruppen Ju-Jutsu und Judo ausschließlich um angemessene Konfliktbewältigung und Verteidigung – und nicht um Angriff."
-contact: ""
 subgroups:
   - title: "Ju-Jutsu"
     times:

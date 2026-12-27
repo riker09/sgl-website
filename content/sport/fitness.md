@@ -5,7 +5,6 @@ teaser: "Yoga · Fitness-Boxen"
 image: ""
 weight: 5
 intro: "Bei Fitness geht es in erster Linie um Ausdauer, Konzentration und Entspannung. Die Gruppen Yoga und Fitness-Boxen bieten hierfür die richtige Plattform."
-contact: "sparte-sv@sg-lagesbuettel.de"
 subgroups:
   - title: "Yoga"
     times:
@@ -17,5 +16,6 @@ subgroups:
     times:
       - "Di 19:45 – 20:30 Uhr (ab 10 Jahren)"
     trainer: "Sabrina Prüße"
+    contact: "sparte-sv@sg-lagesbuettel.de"
     text: "Die Gruppe ist seit Mitte November 2024 am Start."
 ---
