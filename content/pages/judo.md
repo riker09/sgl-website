@@ -4,7 +4,6 @@ draft: false
 title: 'Judo'
 slug: 'judo'
 ---
-Kampfsport im Verein ist weit mehr als Training für Muskeln und Technik. Bei uns lernen Kinder, Jugendliche und Erwachsene, ihren Körper besser zu spüren, Selbstvertrauen aufzubauen und mit Respekt und Fairness miteinander umzugehen. Kampfsport schult Konzentration, Koordination und Selbstbeherrschung.
 
 ## Unsere Übungsgruppen
 

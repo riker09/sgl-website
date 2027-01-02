@@ -4,7 +4,8 @@ emoji: "🥋"
 teaser: "Ju-Jutsu · Judo"
 image: "kampfsport.jpg"
 weight: 3
-intro: "Kampfsport hört sich vielleicht etwas dramatisch an, jedoch geht es bei unseren Angeboten in den Gruppen Ju-Jutsu und Judo ausschließlich um angemessene Konfliktbewältigung und Verteidigung – und nicht um Angriff."
+intro: "Kampfsport im Verein ist weit mehr als Training für Muskeln und Technik. Bei uns lernen Kinder, Jugendliche und Erwachsene, ihren Körper besser zu spüren, Selbstvertrauen aufzubauen und mit Respekt und Fairness miteinander umzugehen. Kampfsport schult Konzentration, Koordination und Selbstbeherrschung."
+contact: ""
 subgroups:
   - title: "Ju-Jutsu"
     times:
